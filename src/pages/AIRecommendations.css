@@ -1,0 +1,256 @@
+.recommendations-page {
+  min-height: 100vh;
+  margin-left: 250px;
+  background: #f7f7fa;
+  padding: 42px;
+  box-sizing: border-box;
+  color: #111827;
+}
+
+.recommendations-page * {
+  box-sizing: border-box;
+}
+
+.recommendations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.recommendations-header span {
+  color: #7c3aed;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.recommendations-header h1 {
+  margin: 7px 0 9px;
+  font-size: 32px;
+  letter-spacing: -1.2px;
+}
+
+.recommendations-header p {
+  margin: 0;
+  max-width: 650px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.analyze-button {
+  min-height: 44px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: #7c3aed;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.analyze-button:hover {
+  background: #6d28d9;
+}
+
+.analyze-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.recommendations-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.recommendation-summary-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e7e7ed;
+  border-radius: 12px;
+}
+
+.recommendation-summary-card span {
+  display: block;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.recommendation-summary-card strong {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recommendation-card {
+  background: white;
+  border: 1px solid #e7e7ed;
+  border-radius: 12px;
+  padding: 21px;
+}
+
+.recommendation-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 15px;
+}
+
+.recommendation-product h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.recommendation-product p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.recommendation-priority {
+  height: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.recommendation-priority.high {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.recommendation-priority.medium {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.recommendation-priority.low {
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.recommendation-action {
+  padding: 15px;
+  border-radius: 9px;
+  background: #faf8ff;
+  border: 1px solid #eee8ff;
+  margin-bottom: 14px;
+}
+
+.recommendation-action span {
+  display: block;
+  color: #7c3aed;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.recommendation-action strong {
+  font-size: 13px;
+}
+
+.recommendation-reason {
+  color: #6b7280;
+  line-height: 1.65;
+  font-size: 12px;
+}
+
+.recommendation-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eeeeF3;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.recommendation-footer strong {
+  color: #111827;
+}
+
+.recommendations-empty,
+.recommendations-error {
+  background: white;
+  border: 1px solid #e7e7ed;
+  border-radius: 12px;
+  padding: 65px 25px;
+  text-align: center;
+}
+
+.recommendations-empty h3,
+.recommendations-error h3 {
+  margin: 0 0 8px;
+}
+
+.recommendations-empty p,
+.recommendations-error p {
+  max-width: 500px;
+  margin: 0 auto;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.recommendations-error {
+  border-color: #fecaca;
+}
+
+@media (max-width: 850px) {
+  .recommendations-page {
+    margin-left: 0;
+    padding: 100px 24px 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .recommendations-page {
+    padding: 86px 16px 28px;
+  }
+
+  .recommendations-header {
+    flex-direction: column;
+  }
+
+  .recommendations-header h1 {
+    font-size: 27px;
+  }
+
+  .analyze-button {
+    width: 100%;
+  }
+
+  .recommendations-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-top {
+    flex-direction: column;
+  }
+
+  .recommendation-priority {
+    align-self: flex-start;
+  }
+
+  .recommendation-footer {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,262 @@
+.not-found-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(124, 58, 237, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #faf8ff
+    );
+  color: #18181b;
+}
+
+.not-found-nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid
+    rgba(229, 231, 235, 0.8);
+}
+
+.not-found-logo {
+  display: inline-flex;
+  color: #18181b;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.not-found-logo strong {
+  color: #7c3aed;
+}
+
+.not-found-nav-link {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.not-found-nav-link:hover {
+  color: #7c3aed;
+}
+
+.not-found-main {
+  width: min(1150px, 86%);
+  min-height: calc(100vh - 78px);
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(320px, 0.95fr);
+  align-items: center;
+  gap: 80px;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.not-found-code {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #f3e8ff;
+  color: #7c3aed;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.not-found-number {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 23px;
+  font-size: clamp(
+    75px,
+    10vw,
+    120px
+  );
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -8px;
+}
+
+.not-found-number span {
+  color: #18181b;
+}
+
+.not-found-number strong {
+  color: #7c3aed;
+}
+
+.not-found-content h1 {
+  margin: 28px 0 0;
+  color: #18181b;
+  font-size: clamp(
+    34px,
+    4vw,
+    48px
+  );
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.not-found-content > p {
+  max-width: 500px;
+  margin: 18px 0 0;
+  color: #73737c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.not-found-primary,
+.not-found-secondary {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.not-found-primary {
+  gap: 14px;
+  padding: 0 18px;
+  background: #7c3aed;
+  color: #ffffff;
+  box-shadow:
+    0 12px 25px
+    rgba(124, 58, 237, 0.2);
+}
+
+.not-found-primary:hover {
+  background: #6d28d9;
+}
+
+.not-found-secondary {
+  padding: 0 18px;
+  border: 1px solid #dedee4;
+  background: #ffffff;
+  color: #55555d;
+}
+
+.not-found-secondary:hover {
+  border-color: #cfc6e8;
+  color: #6d28d9;
+}
+
+.not-found-visual {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+}
+
+.not-found-orbit {
+  position: absolute;
+  border: 1px solid
+    rgba(124, 58, 237, 0.15);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-two {
+  width: 72%;
+  height: 72%;
+  border-style: dashed;
+}
+
+.not-found-center {
+  position: relative;
+  z-index: 2;
+  width: 135px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ded5f8;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow:
+    0 25px 70px
+    rgba(124, 58, 237, 0.14);
+  transform: rotate(-7deg);
+}
+
+.not-found-center span,
+.not-found-center strong {
+  position: absolute;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.not-found-center span {
+  transform:
+    translateX(-12px)
+    rotate(7deg);
+  color: #18181b;
+}
+
+.not-found-center strong {
+  transform:
+    translateX(17px)
+    rotate(7deg);
+  color: #7c3aed;
+}
+
+@media (max-width: 850px) {
+  .not-found-main {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    text-align: center;
+  }
+
+  .not-found-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .not-found-number,
+  .not-found-actions {
+    justify-content: center;
+  }
+
+  .not-found-visual {
+    width: min(300px, 80%);
+  }
+}
+
+@media (max-width: 520px) {
+  .not-found-main {
+    width: calc(100% - 36px);
+  }
+
+  .not-found-nav {
+    padding: 0 20px;
+  }
+
+  .not-found-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
