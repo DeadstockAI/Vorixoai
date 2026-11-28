@@ -25,7 +25,7 @@ The local Vite server runs the same API handlers as the Vercel deployment. Put s
 
 ### Business automatic scans
 
-The configured Shopify workspace runs twice a day, at 07:00 and 19:00 UTC, when its verified subscription is Business. These runs are separate from the 60 monthly manual scans. The Vercel deployment needs a plan that supports more than one scheduled run per day and a configured `CRON_SECRET`. Set up Shopify sales imports for price proposals, which use available costs and sales and appear on the signed-in dashboard. Approved proposals are recorded for manual application in Shopify. Automatic runs do not write product prices.
+The configured Shopify workspace runs once a day, scheduled for 07:00 UTC, when its verified subscription is Business. These runs are separate from the 60 monthly manual scans. The Vercel deployment needs a configured `CRON_SECRET`. Set up Shopify sales imports for price proposals, which use available costs and sales and appear on the signed-in dashboard. Approved proposals are recorded for manual application in Shopify. Automatic runs do not write product prices.
 
 ### Store setup and workspace access
 
@@ -51,7 +51,7 @@ Paid signup and upgrades require a one-time code sent to the current workspace a
 ### Private beta launch order
 
 1. Enable MFA for the provider administrator accounts. Use a separate Firebase project and test Stripe credentials for staging. Check which secrets are configured in the hosting dashboard without copying their values into Git or support messages.
-2. Push the reviewed branch and import it into Vercel with restricted staging access. Verify the hosting plan supports the configured Business schedule. Add the staging origin to Firebase Authentication and register the OAuth callback with Shopify. Deploy the reviewed Firestore rules to staging.
+2. Push the reviewed branch and import it into Vercel with restricted staging access. Verify the daily Business schedule. Add the staging origin to Firebase Authentication and register the OAuth callback with Shopify. Deploy the reviewed Firestore rules to staging.
 3. Create two verified staging users. With each user, verify reads and writes to their own inventory, scan history, and assistant conversation. Confirm the other workspace's inventory and private data are inaccessible. The emulator suite checks the Firestore side before deploying.
 4. With a Shopify development store or a standalone test sender, connect, import sample inventory, wait for the first scan, then disconnect. Verify inventory remains visible after a failed sync and that revoked credentials cannot submit new data. Use sales data that contains no real customer information.
 5. Run checkout, upgrade, and cancellation in Stripe's test mode. Verify the webhook changes the right workspace's plan and that inventory, scan history, and conversations remain available. Run the local signature and lifecycle check with `node --experimental-test-module-mocks --test tests/stripe-webhook.mjs`.

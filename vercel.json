@@ -1,7 +1,7 @@
 {
   "crons": [
     { "path": "/api/shopify-import", "schedule": "0 8 * * *" },
-    { "path": "/api/business-scan", "schedule": "0 7,19 * * *" }
+    { "path": "/api/business-scan", "schedule": "0 7 * * *" }
   ],
   "functions": {
     "api/business-scan.js": { "maxDuration": 240 },

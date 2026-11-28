@@ -14,7 +14,7 @@ const features = [
 const previews = {
   pro: "Single-store Shopify sync (development setup)",
   "pro-plus": "Demo markdown actions",
-  business: "Twice-daily automated scans and discount proposals for approval (connected workspace setup required)",
+  business: "Daily automated scans and discount proposals for approval (connected workspace setup required)",
 };
 
 function Pricing() {
