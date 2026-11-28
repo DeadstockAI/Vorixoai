@@ -1,3 +1,17 @@
+:root {
+  --vorixo-purple: #7c3aed;
+  --vorixo-purple-light: #8b5cf6;
+  --vorixo-purple-gradient: linear-gradient(135deg, var(--vorixo-purple), var(--vorixo-purple-light));
+  --vorixo-purple-hover: color-mix(in srgb, var(--vorixo-purple) 80%, black);
+  --vorixo-purple-surface: color-mix(in srgb, var(--vorixo-purple) 4%, white);
+  --vorixo-purple-tint: color-mix(in srgb, var(--vorixo-purple) 10%, white);
+  --vorixo-purple-border: color-mix(in srgb, var(--vorixo-purple) 20%, white);
+  --vorixo-purple-ink: color-mix(in srgb, var(--vorixo-purple) 22%, #141019);
+  --vorixo-purple-sidebar: color-mix(in srgb, var(--vorixo-purple) 18%, white);
+  --vorixo-purple-sidebar-active: color-mix(in srgb, var(--vorixo-purple) 28%, white);
+  --vorixo-purple-sidebar-outline: color-mix(in srgb, var(--vorixo-purple) 70%, white);
+}
+
 * {
   margin: 0;
   padding: 0;

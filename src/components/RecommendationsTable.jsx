@@ -1,4 +1,4 @@
-import { useInventory } from "../data/InventoryContext";
+import { useInventory } from "../data/InventoryState";
 
 function RecommendationsTable() {
   const { analysis } = useInventory();
@@ -67,8 +67,8 @@ function RecommendationsTable() {
                 <td>
                   <span
                     style={{
-                      background: "#ede9fe",
-                      color: "#7c3aed",
+                      background: "var(--vorixo-purple-tint)",
+                      color: "var(--vorixo-purple)",
                       padding: "6px 12px",
                       borderRadius: "999px",
                       fontWeight: "600",

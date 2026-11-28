@@ -16,7 +16,7 @@
 }
 
 .settings-header span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -98,8 +98,8 @@
 
 .settings-field input:focus,
 .settings-field select:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  border-color: var(--vorixo-purple-light);
+  box-shadow: 0 0 0 3px rgb(from var(--vorixo-purple) r g b / 0.1);
 }
 
 .settings-toggle-row {
@@ -168,7 +168,7 @@
 }
 
 .settings-toggle input:checked + .settings-slider {
-  background: #7c3aed;
+  background: var(--vorixo-purple);
 }
 
 .settings-toggle input:checked + .settings-slider::before {
@@ -224,7 +224,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: 8px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: white;
   font-family: inherit;
   font-size: 13px;
@@ -233,7 +233,7 @@
 }
 
 .settings-save-button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 @media (max-width: 850px) {

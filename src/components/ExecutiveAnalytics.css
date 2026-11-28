@@ -17,8 +17,8 @@
 }
 
 .analytics-card{
-    background:#faf8ff;
-    border:1px solid #ece8ff;
+    background:var(--vorixo-purple-surface);
+    border:1px solid var(--vorixo-purple-tint);
     border-radius:18px;
     padding:25px;
     transition:.25s;
@@ -36,7 +36,7 @@
 .analytics-card h1{
     font-size:38px;
     margin:18px 0;
-    color:#7c3aed;
+    color:var(--vorixo-purple);
 }
 
 .analytics-card p{

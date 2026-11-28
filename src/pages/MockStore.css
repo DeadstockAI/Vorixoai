@@ -1,0 +1,8 @@
+.mock-store-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 14px; margin-bottom: 16px; }
+.mock-store-source { display: grid; gap: 8px; margin: 12px 0; list-style: none; }
+.mock-store-source li { padding: 8px 10px; border-radius: 8px; background: var(--vorixo-purple-surface); }
+.mock-store-source span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.mock-store-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mock-store-actions button { font: inherit; font-weight: 650; cursor: pointer; }
+.mock-store-actions button:disabled { opacity: 0.55; cursor: default; }
+.mock-sync-result { margin-top: 12px; color: var(--muted); font-size: 13px; }

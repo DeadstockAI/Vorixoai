@@ -1,7 +1,7 @@
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
 import { analyzeInventory as runAnalysis } from "../utils/AnalysisEngine";
 
-const InventoryContext = createContext();
+import { InventoryContext } from "./InventoryState";
 
 export function InventoryProvider({ children }) {
   const [inventory, setInventory] = useState([]);
@@ -26,16 +26,4 @@ export function InventoryProvider({ children }) {
       {children}
     </InventoryContext.Provider>
   );
-}
-
-export function useInventory() {
-  const context = useContext(InventoryContext);
-
-  if (!context) {
-    throw new Error(
-      "useInventory must be used inside an InventoryProvider."
-    );
-  }
-
-  return context;
 }

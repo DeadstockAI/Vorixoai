@@ -1,0 +1,8 @@
+.checkout-approval { display: grid; width: 100%; gap: 8px; font-size: 14px; }
+.checkout-approval label { font-weight: 650; }
+.checkout-approval input { width: min(100%, 200px); padding: 9px 10px; border: 1px solid var(--vorixo-purple-sidebar-outline); border-radius: 8px; background: #fff; color: var(--vorixo-purple-ink); font: inherit; letter-spacing: 0.06em; }
+.checkout-approval-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkout-approval-actions button { padding: 8px 11px; border: 1px solid var(--vorixo-purple-sidebar-outline); border-radius: 8px; background: var(--vorixo-purple-surface); color: var(--vorixo-purple-ink); font: inherit; cursor: pointer; }
+.checkout-approval-actions button[type="submit"] { background: var(--vorixo-purple); color: #fff; }
+.checkout-approval-actions button:disabled { opacity: 0.6; cursor: default; }
+.checkout-approval [role="alert"] { color: #b91c1c; }

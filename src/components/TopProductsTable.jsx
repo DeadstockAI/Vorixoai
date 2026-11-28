@@ -1,4 +1,4 @@
-function TopProductsTable({ analysis }) {
+function TopProductsTable() {
   const products = [
     {
       name: "Blue Hoodie",
@@ -54,7 +54,7 @@ function TopProductsTable({ analysis }) {
         <thead>
           <tr
             style={{
-              background: "#f7f5ff",
+              background: "var(--vorixo-purple-surface)",
             }}
           >
             <th style={header}>Product</th>

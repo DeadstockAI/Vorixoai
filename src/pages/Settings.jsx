@@ -3,6 +3,7 @@ import {
 } from "react";
 
 import AppSidebar from "../components/AppSidebar";
+import WorkspacePrivacyControls from "./WorkspacePrivacyControls";
 import "./Settings.css";
 
 function Settings() {
@@ -277,6 +278,8 @@ function Settings() {
           </div>
 
         </form>
+
+        <WorkspacePrivacyControls />
 
       </main>
 

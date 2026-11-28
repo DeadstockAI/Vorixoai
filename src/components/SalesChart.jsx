@@ -32,8 +32,8 @@ function SalesChart() {
         >
           <defs>
             <linearGradient id="purpleGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#6D28D9" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#6D28D9" stopOpacity={0.03} />
+              <stop offset="5%" stopColor="var(--vorixo-purple)" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="var(--vorixo-purple)" stopOpacity={0.03} />
             </linearGradient>
           </defs>
 
@@ -67,7 +67,7 @@ function SalesChart() {
           <Area
             type="monotone"
             dataKey="revenue"
-            stroke="#6D28D9"
+            stroke="var(--vorixo-purple)"
             strokeWidth={4}
             fill="url(#purpleGradient)"
             activeDot={{

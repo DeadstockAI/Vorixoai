@@ -1,47 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
 
 import {
   Link,
+  Navigate,
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
 
 import { registerUser } from "../services/auth";
+import { auth } from "../firebase";
+import { plans } from "../data/plans";
+import CheckoutApproval from "../components/CheckoutApproval";
+import { verificationPath } from "../data/emailVerification";
 import "./Signup.css";
-
-const plans = {
-  trial: {
-    name: "Free Trial",
-    price: "$0",
-    period: "30 days",
-    description:
-      "Explore Vorixo with your own inventory.",
-  },
-
-  pro: {
-    name: "Pro",
-    price: "$20",
-    period: "per month",
-    description:
-      "For growing businesses managing inventory.",
-  },
-
-  "pro-plus": {
-    name: "Pro Plus",
-    price: "$50",
-    period: "per month",
-    description:
-      "Advanced inventory tools for larger businesses.",
-  },
-
-  business: {
-    name: "Business",
-    price: "$150",
-    period: "per month",
-    description:
-      "Advanced controls for larger operations.",
-  },
-};
 
 function Signup() {
   const navigate = useNavigate();
@@ -50,7 +22,11 @@ function Signup() {
   const selectedPlan =
     searchParams.get("plan");
 
-  const plan = plans[selectedPlan];
+  const plan = Object.hasOwn(plans, selectedPlan) ? plans[selectedPlan] : null;
+  const isTrial = selectedPlan === "trial";
+  const [account, setAccount] = useState(() => auth.currentUser);
+
+  useEffect(() => onAuthStateChanged(auth, setAccount), []);
 
   const [name, setName] = useState("");
   const [company, setCompany] =
@@ -76,15 +52,18 @@ function Signup() {
     try {
       setLoading(true);
 
-      await registerUser(
-        name.trim(),
-        company.trim(),
-        email.trim(),
-        password,
-        selectedPlan
-      );
-
-      navigate("/dashboard");
+      if (!auth.currentUser) {
+        await registerUser(name.trim(), company.trim(), email.trim(), password, selectedPlan);
+      }
+      if (!auth.currentUser?.emailVerified) {
+        navigate(verificationPath(isTrial ? "/connect-store" : `/signup?plan=${selectedPlan}`), { replace: true });
+        return;
+      }
+      if (isTrial) {
+        navigate("/connect-store");
+        return;
+      }
+      setAccount(auth.currentUser);
     } catch (err) {
       console.error(err);
 
@@ -118,13 +97,19 @@ function Signup() {
         );
       } else {
         setError(
-          err.message ||
+          auth.currentUser && !isTrial
+            ? `Your account is ready. ${err.message || "Checkout couldn’t open. Please try again."}`
+            : err.message ||
             "We couldn't create your account."
         );
       }
     } finally {
       setLoading(false);
     }
+  }
+
+  if (plan && account && !account.emailVerified && !loading) {
+    return <Navigate to={verificationPath(isTrial ? "/connect-store" : `/signup?plan=${selectedPlan}`)} replace />;
   }
 
   if (!plan) {
@@ -217,9 +202,12 @@ function Signup() {
             </h1>
 
             <p className="signup-intro">
-              Create your account to get
-              started with Vorixo.
+              {account ? `Continue as ${account.email}.` : "Create your account to get started with Vorixo."}
             </p>
+
+            {searchParams.get("checkout") === "cancelled" && (
+              <p role="status">Checkout was canceled. You can continue to payment when you’re ready.</p>
+            )}
 
             {error && (
               <div
@@ -230,101 +218,106 @@ function Signup() {
               </div>
             )}
 
+            {account?.emailVerified && !isTrial ? <CheckoutApproval key={selectedPlan} plan={selectedPlan} source="signup" /> : (
             <form
               className="signup-form"
               onSubmit={handleSignup}
             >
-              <div className="signup-field-row">
-                <div className="signup-field">
-                  <label htmlFor="name">
-                    Your name
-                  </label>
+              {!account && (
+                <>
+                  <div className="signup-field-row">
+                    <div className="signup-field">
+                      <label htmlFor="name">
+                        Your name
+                      </label>
 
-                  <input
-                    id="name"
-                    type="text"
-                    placeholder="John Smith"
-                    value={name}
-                    onChange={(e) =>
-                      setName(
-                        e.target.value
-                      )
-                    }
-                    autoComplete="name"
-                    disabled={loading}
-                    required
-                  />
-                </div>
+                      <input
+                        id="name"
+                        type="text"
+                        placeholder="John Smith"
+                        value={name}
+                        onChange={(e) =>
+                          setName(
+                            e.target.value
+                          )
+                        }
+                        autoComplete="name"
+                        disabled={loading}
+                        required
+                      />
+                    </div>
 
-                <div className="signup-field">
-                  <label htmlFor="company">
-                    Company
-                  </label>
+                    <div className="signup-field">
+                      <label htmlFor="company">
+                        Company
+                      </label>
 
-                  <input
-                    id="company"
-                    type="text"
-                    placeholder="Acme Inc."
-                    value={company}
-                    onChange={(e) =>
-                      setCompany(
-                        e.target.value
-                      )
-                    }
-                    autoComplete="organization"
-                    disabled={loading}
-                    required
-                  />
-                </div>
-              </div>
+                      <input
+                        id="company"
+                        type="text"
+                        placeholder="Acme Inc."
+                        value={company}
+                        onChange={(e) =>
+                          setCompany(
+                            e.target.value
+                          )
+                        }
+                        autoComplete="organization"
+                        disabled={loading}
+                        required
+                      />
+                    </div>
+                  </div>
 
-              <div className="signup-field">
-                <label htmlFor="email">
-                  Work email
-                </label>
+                  <div className="signup-field">
+                    <label htmlFor="email">
+                      Work email
+                    </label>
 
-                <input
-                  id="email"
-                  type="email"
-                  placeholder="you@company.com"
-                  value={email}
-                  onChange={(e) =>
-                    setEmail(
-                      e.target.value
-                    )
-                  }
-                  autoComplete="email"
-                  disabled={loading}
-                  required
-                />
-              </div>
+                    <input
+                      id="email"
+                      type="email"
+                      placeholder="you@company.com"
+                      value={email}
+                      onChange={(e) =>
+                        setEmail(
+                          e.target.value
+                        )
+                      }
+                      autoComplete="email"
+                      disabled={loading}
+                      required
+                    />
+                  </div>
 
-              <div className="signup-field">
-                <label htmlFor="password">
-                  Password
-                </label>
+                  <div className="signup-field">
+                    <label htmlFor="password">
+                      Password
+                    </label>
 
-                <input
-                  id="password"
-                  type="password"
-                  placeholder="At least 6 characters"
-                  value={password}
-                  onChange={(e) =>
-                    setPassword(
-                      e.target.value
-                    )
-                  }
-                  autoComplete="new-password"
-                  minLength="6"
-                  disabled={loading}
-                  required
-                />
+                    <input
+                      id="password"
+                      type="password"
+                      placeholder="At least 6 characters"
+                      value={password}
+                      onChange={(e) =>
+                        setPassword(
+                          e.target.value
+                        )
+                      }
+                      autoComplete="new-password"
+                      minLength="6"
+                      disabled={loading}
+                      required
+                    />
 
-                <span className="field-help">
-                  Use at least 6 characters.
-                </span>
-              </div>
+                    <span className="field-help">
+                      Use at least 6 characters.
+                    </span>
+                  </div>
 
+                </>
+              )}
               <button
                 className="create-account-button"
                 type="submit"
@@ -332,11 +325,8 @@ function Signup() {
               >
                 <span>
                   {loading
-                    ? "Creating workspace..."
-                    : selectedPlan ===
-                      "trial"
-                    ? "Start free trial"
-                    : "Join beta"}
+                    ? "Setting up your account…"
+                    : isTrial ? account ? "Open workspace" : "Start free trial" : "Create account"}
                 </span>
 
                 {!loading && (
@@ -344,6 +334,7 @@ function Signup() {
                 )}
               </button>
             </form>
+            )}
 
             <p className="signup-terms">
               By continuing, you agree to
@@ -400,14 +391,11 @@ function Signup() {
             ) : (
               <div className="summary-message">
                 <strong>
-                  Beta access — no charge
-                  from this screen.
+                  Secure card payment
                 </strong>
 
                 <span>
-                  Paid billing is not active
-                  yet. Creating this account
-                  will not charge you.
+                  Verify your account email, then approve checkout with a one-time code. Stripe handles card details and payment.
                 </span>
               </div>
             )}

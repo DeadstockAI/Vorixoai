@@ -1,403 +1,91 @@
-import {
-  useMemo,
-  useState,
-} from "react";
-
-import { Link } from "react-router-dom";
-
+import { useContext } from "react";
+import { ProductCatalog, ProductDetails } from "../components/ProductCatalog";
+import { Link, useSearchParams } from "react-router-dom";
 import demoInventory from "../data/demoInventory";
-
+import DemoWorkspace from "./DemoWorkspace";
+import { businessProposal, DemoActionContext } from "../data/demoActions";
 import "./DemoInventory.css";
 
-function money(value) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
+const statuses = ["All statuses", "Needs attention", "Healthy", "Slow Moving", "At Risk"];
+export default function DemoInventory() {
+  return <DemoWorkspace page="Inventory"><DemoCatalog /></DemoWorkspace>;
 }
 
-function DemoInventory() {
-  const [search, setSearch] =
-    useState("");
+function DemoCatalog() {
+  const { actionState } = useContext(DemoActionContext);
+  const [params, setParams] = useSearchParams();
+  const search = params.get("q") ?? "";
+  const requestedStatus = params.get("status");
+  const status = statuses.includes(requestedStatus) ? requestedStatus : statuses[0];
+  const selectedProduct = demoInventory.find((item) => item.id === params.get("product"));
+  const selected = actionState.applied && selectedProduct?.id === businessProposal.id
+    ? { ...selectedProduct, price: businessProposal.price }
+    : selectedProduct;
 
-  const [filter, setFilter] =
-    useState("All");
+  const products = demoInventory.filter((item) => {
+    const matchesSearch = item.product.toLowerCase().includes(search.trim().toLowerCase());
+    const matchesStatus = status === statuses[0] || item.status === status ||
+      (status === "Needs attention" && ["Slow Moving", "At Risk"].includes(item.status));
+    return matchesSearch && matchesStatus;
+  });
 
-  const filteredProducts =
-    useMemo(() => {
-      const searchValue =
-        search.toLowerCase().trim();
+  function updateFilter(name, value, replace = false) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace });
+  }
 
-      return demoInventory.filter(
-        (product) => {
-          const matchesSearch =
-            !searchValue ||
-            product.product
-              .toLowerCase()
-              .includes(searchValue);
-
-          const matchesFilter =
-            filter === "All" ||
-            product.status === filter;
-
-          return (
-            matchesSearch &&
-            matchesFilter
-          );
-        }
-      );
-    }, [search, filter]);
-
-  const inventoryCost =
-    demoInventory.reduce(
-      (total, item) =>
-        total +
-        item.quantity * item.cost,
-      0
-    );
-
-  const retailValue =
-    demoInventory.reduce(
-      (total, item) =>
-        total +
-        item.quantity * item.price,
-      0
-    );
-
-  const needsAttention =
-    demoInventory.filter(
-      (item) =>
-        item.status === "At Risk" ||
-        item.status === "Slow Moving"
-    ).length;
+  function productLink(id) {
+    const next = new URLSearchParams(params);
+    if (id) next.set("product", id);
+    else next.delete("product");
+    return { search: next.toString() };
+  }
 
   return (
-    <div className="demo-inventory-shell">
-      <aside className="demo-inventory-sidebar">
+    <>
+      <header className="demo-header">
         <div>
-          <Link
-            to="/"
-            className="demo-inventory-brand"
-          >
-            <span>Vori</span>
-            <strong>x</strong>
-            <span>o</span>
-            <strong>AI</strong>
-          </Link>
+          <h1>Inventory</h1>
+          <p>Browse sample products and see where stock needs attention.</p>
+        </div>
+        <Link to="/demo" className="demo-button">Back to overview</Link>
+      </header>
 
-          <div className="demo-inventory-mode">
-            <span>INTERACTIVE DEMO</span>
-            <strong>
-              Sample Workspace
-            </strong>
-          </div>
+      {selected && <ProductDetails product={selected} closeTo={productLink()} />}
 
-          <nav className="demo-inventory-nav">
-            <Link to="/demo">
-              <span>01</span>
-
-              <div>
-                <strong>Overview</strong>
-                <small>
-                  Business summary
-                </small>
-              </div>
-            </Link>
-
-            <Link
-              to="/demo/inventory"
-              className="active"
-            >
-              <span>02</span>
-
-              <div>
-                <strong>Inventory</strong>
-                <small>
-                  Explore sample products
-                </small>
-              </div>
-            </Link>
-
-            <Link to="/demo#demo-recommendations">
-              <span>03</span>
-
-              <div>
-                <strong>
-                  Recommendations
-                </strong>
-                <small>
-                  Sample opportunities
-                </small>
-              </div>
-            </Link>
-          </nav>
+      <section className="demo-panel" aria-labelledby="demo-catalog-title">
+        <div className="demo-panel-heading">
+          <h2 id="demo-catalog-title">Product catalog</h2>
+          <span role="status">{products.length} of {demoInventory.length} products</span>
         </div>
 
-        <div className="demo-inventory-bottom">
-          <Link to="/#pricing">
-            Start with Vorixo
-            <span>→</span>
-          </Link>
-
-          <Link
-            to="/"
-            className="demo-inventory-back"
-          >
-            ← Back to website
-          </Link>
-        </div>
-      </aside>
-
-      <main className="demo-inventory-main">
-        <div className="demo-inventory-topbar">
-          <div>
-            <span>VORIXO PRODUCT DEMO</span>
-
-            <strong>
-              Sample Inventory Workspace
-            </strong>
-          </div>
-
-          <div>
-            <span>DEMO DATA</span>
-
-            <Link to="/#pricing">
-              Start Free Trial →
-            </Link>
-          </div>
-        </div>
-
-        <header className="demo-inventory-header">
-          <div>
-            <span>SAMPLE INVENTORY</span>
-
-            <h1>
-              Explore the inventory.
-            </h1>
-
-            <p>
-              Search and filter the same
-              example products used throughout
-              the Vorixo demo.
-            </p>
-          </div>
-
-          <Link to="/demo">
-            ← Overview
-          </Link>
-        </header>
-
-        <section className="demo-inventory-stats">
-          <article>
-            <span>PRODUCTS</span>
-            <strong>
-              {demoInventory.length}
-            </strong>
-            <p>Example products</p>
-          </article>
-
-          <article>
-            <span>INVENTORY COST</span>
-            <strong>
-              {money(inventoryCost)}
-            </strong>
-            <p>Sample stock cost</p>
-          </article>
-
-          <article>
-            <span>RETAIL VALUE</span>
-            <strong>
-              {money(retailValue)}
-            </strong>
-            <p>Sample retail value</p>
-          </article>
-
-          <article className="demo-inventory-purple">
-            <span>NEEDS ATTENTION</span>
-            <strong>
-              {needsAttention}
-            </strong>
-            <p>
-              Slow-moving or at-risk
-            </p>
-          </article>
-        </section>
-
-        <section className="demo-inventory-panel">
-          <div className="demo-inventory-panel-header">
-            <div>
-              <span>PRODUCT CATALOG</span>
-              <h2>Demo inventory</h2>
-            </div>
-
-            <span>
-              {filteredProducts.length} of{" "}
-              {demoInventory.length} products
-            </span>
-          </div>
-
-          <div className="demo-inventory-tools">
-            <div>
-              <label htmlFor="demo-search">
-                Search products
-              </label>
-
-              <input
-                id="demo-search"
-                type="text"
-                placeholder="Search by product name..."
-                value={search}
-                onChange={(event) =>
-                  setSearch(
-                    event.target.value
-                  )
-                }
-              />
-            </div>
-
-            <div>
-              <label htmlFor="demo-filter">
-                Status
-              </label>
-
-              <select
-                id="demo-filter"
-                value={filter}
-                onChange={(event) =>
-                  setFilter(
-                    event.target.value
-                  )
-                }
-              >
-                <option value="All">
-                  All statuses
-                </option>
-
-                <option value="Healthy">
-                  Healthy
-                </option>
-
-                <option value="Slow Moving">
-                  Slow Moving
-                </option>
-
-                <option value="At Risk">
-                  At Risk
-                </option>
-              </select>
-            </div>
-          </div>
-
-          <div className="demo-inventory-table-wrap">
-            <table className="demo-inventory-table">
-              <thead>
-                <tr>
-                  <th>PRODUCT</th>
-                  <th>QUANTITY</th>
-                  <th>COST</th>
-                  <th>PRICE</th>
-                  <th>UNITS SOLD</th>
-                  <th>STOCK COST</th>
-                  <th>STATUS</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {filteredProducts.map(
-                  (product) => (
-                    <tr key={product.id}>
-                      <td>
-                        <div className="demo-product">
-                          <span>
-                            {product.product
-                              .charAt(0)
-                              .toUpperCase()}
-                          </span>
-
-                          <strong>
-                            {product.product}
-                          </strong>
-                        </div>
-                      </td>
-
-                      <td>
-                        {product.quantity}
-                      </td>
-
-                      <td>
-                        {money(product.cost)}
-                      </td>
-
-                      <td>
-                        {money(product.price)}
-                      </td>
-
-                      <td>
-                        {product.unitsSold}
-                      </td>
-
-                      <td>
-                        {money(
-                          product.quantity *
-                            product.cost
-                        )}
-                      </td>
-
-                      <td>
-                        <span
-                          className={`demo-product-status ${product.status
-                            .toLowerCase()
-                            .replace(
-                              /\s+/g,
-                              "-"
-                            )}`}
-                        >
-                          {product.status}
-                        </span>
-                      </td>
-                    </tr>
-                  )
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {filteredProducts.length ===
-            0 && (
-            <div className="demo-no-products">
-              <strong>
-                No matching products
-              </strong>
-
-              <p>
-                Try another search or
-                filter.
-              </p>
-            </div>
+        <div className="demo-inventory-tools">
+          <label>
+            Search products
+            <input type="search" placeholder="Search by product name" value={search}
+              onChange={(event) => updateFilter("q", event.target.value, true)} />
+          </label>
+          <label>
+            Status
+            <select value={status} onChange={(event) => updateFilter("status", event.target.value === statuses[0] ? "" : event.target.value)}>
+              {statuses.map((option) => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+          {(search || status !== statuses[0]) && (
+            <button type="button" className="demo-button" onClick={() => setParams(selected ? { product: selected.id } : {})}>
+              Clear filters
+            </button>
           )}
-        </section>
-
-        <div className="demo-inventory-cta">
-          <div>
-            <span>
-              THIS IS SAMPLE DATA
-            </span>
-
-            <strong>
-              Ready to analyze your own
-              inventory?
-            </strong>
-          </div>
-
-          <Link to="/#pricing">
-            Start Free Trial
-            <span>→</span>
-          </Link>
         </div>
-      </main>
-    </div>
+
+        {products.length ? (
+          <ProductCatalog products={products} selectedId={selected?.id} productLink={productLink} />
+        ) : (
+          <p className="demo-empty">No matching products. Try another search or status.</p>
+        )}
+      </section>
+    </>
   );
 }
-
-export default DemoInventory;

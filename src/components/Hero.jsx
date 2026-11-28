@@ -1,5 +1,5 @@
 import "./Hero.css";
-import DashboardPreview from "./DashboardPreview";
+import LandingDashboardPreview from "./LandingDashboardPreview";
 import Navbar from "./Navbar";
 import Features from "./Features";
 import Pricing from "./Pricing";
@@ -63,8 +63,6 @@ function Hero() {
 
           <div className="hero-features">
 
-            <div>✔ No Credit Card Required</div>
-
             <div>✔ AI Recommendations</div>
 
             <div>✔ Cancel Anytime</div>
@@ -74,7 +72,7 @@ function Hero() {
         </div>
 
         <div className="hero-right">
-          <DashboardPreview />
+          <LandingDashboardPreview />
         </div>
 
       </section>

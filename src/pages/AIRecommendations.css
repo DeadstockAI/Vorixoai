@@ -20,7 +20,7 @@
 }
 
 .recommendations-header span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -44,7 +44,7 @@
   padding: 0 19px;
   border: 0;
   border-radius: 9px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: white;
   font-family: inherit;
   font-size: 13px;
@@ -54,7 +54,7 @@
 }
 
 .analyze-button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 .analyze-button:disabled {
@@ -149,14 +149,14 @@
 .recommendation-action {
   padding: 15px;
   border-radius: 9px;
-  background: #faf8ff;
-  border: 1px solid #eee8ff;
+  background: var(--vorixo-purple-surface);
+  border: 1px solid var(--vorixo-purple-tint);
   margin-bottom: 14px;
 }
 
 .recommendation-action span {
   display: block;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -254,3 +254,6 @@
     flex-direction: column;
   }
 }
+.recommendation-instructions { margin-top: 12px; }
+.recommendation-instructions summary { width: fit-content; color: var(--vorixo-purple); font-weight: 650; cursor: pointer; }
+.recommendation-instructions ol { margin: 8px 0 0; padding-left: 24px; line-height: 1.6; }

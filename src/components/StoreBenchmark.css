@@ -1,0 +1,33 @@
+.store-benchmark {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid var(--vorixo-purple-border);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--vorixo-purple-ink);
+}
+
+.store-benchmark h2 { font-size: 19px; }
+.store-benchmark p { margin-top: 7px; line-height: 1.5; }
+.store-benchmark-results { display: grid; grid-template-columns: minmax(145px, 1fr) 2fr; gap: 16px; margin-top: 13px; }
+.store-benchmark-score { display: grid; gap: 4px; padding: 13px; border-radius: 10px; background: var(--vorixo-purple-tint); }
+.store-benchmark-score > strong { color: var(--vorixo-purple-hover); font-size: 32px; line-height: 1; }
+.store-benchmark-score small, .store-benchmark-score span:last-child { font-size: 12px; }
+.store-benchmark-comparison { display: grid; align-content: center; gap: 9px; }
+.store-benchmark-comparison > div > div:first-child { display: flex; gap: 10px; justify-content: space-between; }
+.store-benchmark-track { height: 7px; margin-top: 5px; border-radius: 30px; background: var(--vorixo-purple-tint); }
+.store-benchmark-track span { display: block; height: 100%; border-radius: inherit; background: var(--vorixo-purple); }
+.store-benchmark-comparison > div:nth-child(2) .store-benchmark-track span { background: var(--vorixo-purple-light); }
+.store-benchmark details { margin-top: 13px; }
+.store-benchmark summary { width: fit-content; color: var(--vorixo-purple); cursor: pointer; font-weight: 650; }
+.store-benchmark form { display: grid; gap: 9px; margin-top: 10px; justify-items: start; }
+.store-benchmark label { display: grid; gap: 4px; }
+.store-benchmark select, .store-benchmark button { padding: 7px 10px; border: 1px solid var(--vorixo-purple-sidebar-outline); border-radius: 8px; color: inherit; background: #fff; font: inherit; }
+.store-benchmark .store-benchmark-checkbox { display: flex; align-items: baseline; gap: 7px; }
+.store-benchmark-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.store-benchmark button { cursor: pointer; background: var(--vorixo-purple-surface); }
+.store-benchmark button:hover { background: var(--vorixo-purple-tint); }
+
+@media (max-width: 520px) {
+  .store-benchmark-results { grid-template-columns: 1fr; }
+}

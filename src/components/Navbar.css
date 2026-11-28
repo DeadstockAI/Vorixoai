@@ -29,7 +29,7 @@
 }
 
 .logo strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .nav-links {
@@ -46,8 +46,13 @@
   transition: color 0.18s ease;
 }
 
-.nav-links a:hover {
-  color: #18181b;
+.nav-links a:hover,
+.nav-links a:active,
+.nav-links a:focus-visible,
+.nav-links a[aria-current],
+body:has(#features:target) .nav-links a[href="/#features"],
+body:has(#pricing:target) .nav-links a[href="/#pricing"] {
+  color: var(--vorixo-purple);
 }
 
 .nav-actions {
@@ -65,8 +70,11 @@
   text-decoration: none;
 }
 
-.navbar-login:hover {
-  color: #18181b;
+.navbar-login:hover,
+.navbar-login:active,
+.navbar-login:focus-visible,
+.navbar-login[aria-current] {
+  color: var(--vorixo-purple);
 }
 
 .navbar-start {
@@ -85,8 +93,11 @@
   transition: 0.18s ease;
 }
 
-.navbar-start:hover {
-  background: #2d2d32;
+.navbar-start:hover,
+.navbar-start:active,
+.navbar-start:focus-visible,
+body:has(#pricing:target) .navbar-start {
+  background: var(--vorixo-purple);
 }
 
 @media (max-width: 800px) {

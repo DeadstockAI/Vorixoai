@@ -114,7 +114,7 @@ const demoInventory = [
     product: "Foldable Tote Bag",
     quantity: 25,
     cost: 8,
-    price: 24,
+    price: 8.75,
     unitsSold: 19,
     status: "Healthy",
   },

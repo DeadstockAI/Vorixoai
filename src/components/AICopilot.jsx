@@ -60,7 +60,7 @@ function AICopilot({ analysis }) {
         onClick={askAI}
         style={{
           marginTop: "20px",
-          background: "#7c3aed",
+          background: "var(--vorixo-purple)",
           color: "white",
           border: "none",
           padding: "14px 24px",
@@ -76,7 +76,7 @@ function AICopilot({ analysis }) {
           style={{
             marginTop: "25px",
             padding: "20px",
-            background: "#f7f5ff",
+            background: "var(--vorixo-purple-surface)",
             borderRadius: "12px",
           }}
         >

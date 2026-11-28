@@ -12,12 +12,18 @@ import Signup from "./pages/Signup";
 
 import DemoDashboard from "./pages/DemoDashboard";
 import DemoInventory from "./pages/DemoInventory";
+import DemoRecommendations from "./pages/DemoRecommendations";
+import MockStore from "./pages/MockStore";
+import ConnectStore from "./pages/ConnectStore";
+import VerifyEmail from "./pages/VerifyEmail";
 
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
+import GrowthPage from "./pages/GrowthPage";
+import DemoWorkspace from "./pages/DemoWorkspace";
 import DashboardPage from "./pages/DashboardPage";
 import UploadInventory from "./pages/UploadInventory";
 import InventoryPage from "./pages/InventoryPage";
@@ -30,6 +36,7 @@ function App() {
       <UpdateNotice />
 
       <Routes>
+        <Route path="/verify-email" element={<VerifyEmail />} />
         {/* Public website */}
         <Route
           path="/"
@@ -56,6 +63,14 @@ function App() {
           path="/demo/inventory"
           element={<DemoInventory />}
         />
+        <Route
+          path="/demo/recommendations"
+          element={<DemoRecommendations />}
+        />
+        {import.meta.env.DEV && <Route path="/demo/mock-store" element={<MockStore />} />}
+
+        <Route path="/demo/forecast" element={<DemoWorkspace page="Demand Forecast" tool="forecast" />} />
+        <Route path="/demo/marketing" element={<DemoWorkspace page="Marketing" tool="marketing" />} />
 
         {/* Public information */}
         <Route
@@ -74,6 +89,9 @@ function App() {
         />
 
         {/* Customer workspace */}
+        <Route path="/forecast" element={<ProtectedRoute><GrowthPage tool="forecast" /></ProtectedRoute>} />
+        <Route path="/marketing" element={<ProtectedRoute><GrowthPage tool="marketing" /></ProtectedRoute>} />
+        <Route path="/connect-store" element={<ProtectedRoute><ConnectStore /></ProtectedRoute>} />
         <Route
           path="/dashboard"
           element={

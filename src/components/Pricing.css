@@ -6,13 +6,13 @@
   background:
     radial-gradient(
       circle at 50% 10%,
-      rgba(124, 58, 237, 0.12),
+      rgb(from var(--vorixo-purple) r g b / 0.12),
       transparent 34%
     ),
     linear-gradient(
       180deg,
       #ffffff 0%,
-      #faf8ff 100%
+      var(--vorixo-purple-surface) 100%
     );
 }
 
@@ -34,9 +34,9 @@
 
   border-radius: 999px;
 
-  background: #f3e8ff;
+  background: var(--vorixo-purple-tint);
 
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 
   font-size: 12px;
   font-weight: 800;
@@ -62,7 +62,7 @@
 }
 
 .pricing-header h2 span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .pricing-header p {
@@ -136,7 +136,7 @@
 .pricing-card:hover {
   transform: translateY(-7px);
 
-  border-color: #d8ccf5;
+  border-color: var(--vorixo-purple-border);
 
   box-shadow:
     0 25px 60px
@@ -149,11 +149,11 @@
 .pricing-card.popular {
   transform: translateY(-12px);
 
-  border: 2px solid #7c3aed;
+  border: 2px solid var(--vorixo-purple);
 
   box-shadow:
     0 25px 65px
-    rgba(124, 58, 237, 0.16);
+    rgb(from var(--vorixo-purple) r g b / 0.16);
 }
 
 .pricing-card.popular:hover {
@@ -175,8 +175,8 @@
   background:
     linear-gradient(
       135deg,
-      #7c3aed,
-      #8b5cf6
+      var(--vorixo-purple),
+      var(--vorixo-purple-light)
     );
 
   color: #ffffff;
@@ -191,7 +191,7 @@
 
   box-shadow:
     0 8px 20px
-    rgba(124, 58, 237, 0.25);
+    rgb(from var(--vorixo-purple) r g b / 0.25);
 }
 
 
@@ -315,9 +315,9 @@
 
   border-radius: 50%;
 
-  background: #f3e8ff;
+  background: var(--vorixo-purple-tint);
 
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 
   font-size: 10px;
 
@@ -342,7 +342,7 @@
 
   padding: 0 18px;
 
-  border: 1px solid #ddd6e9;
+  border: 1px solid var(--vorixo-purple-border);
 
   border-radius: 11px;
 
@@ -366,11 +366,11 @@
 .pricing-button:hover {
   transform: translateY(-1px);
 
-  border-color: #7c3aed;
+  border-color: var(--vorixo-purple);
 
-  background: #faf8ff;
+  background: var(--vorixo-purple-surface);
 
-  color: #6d28d9;
+  color: var(--vorixo-purple);
 }
 
 
@@ -382,23 +382,23 @@
   background:
     linear-gradient(
       135deg,
-      #7c3aed,
-      #8b5cf6
+      var(--vorixo-purple),
+      var(--vorixo-purple-light)
     );
 
   color: #ffffff;
 
   box-shadow:
     0 12px 25px
-    rgba(124, 58, 237, 0.22);
+    rgb(from var(--vorixo-purple) r g b / 0.22);
 }
 
 .popular .pricing-button:hover {
   background:
     linear-gradient(
       135deg,
-      #6d28d9,
-      #7c3aed
+      var(--vorixo-purple),
+      var(--vorixo-purple)
     );
 
   color: #ffffff;
@@ -456,4 +456,13 @@
   .pricing-price strong {
     font-size: 44px;
   }
+}
+.pricing-preview {
+  margin-top: 14px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--vorixo-purple-surface);
+  color: var(--vorixo-purple-ink);
+  font-size: 12px;
+  line-height: 1.45;
 }

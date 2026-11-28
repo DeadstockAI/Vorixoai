@@ -3,10 +3,10 @@
   background:
     radial-gradient(
       circle at 20% 20%,
-      rgba(124, 58, 237, 0.11),
+      rgb(from var(--vorixo-purple) r g b / 0.11),
       transparent 32%
     ),
-    linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+    linear-gradient(180deg, #ffffff 0%, var(--vorixo-purple-surface) 100%);
   color: #111827;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .contact-logo strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .contact-home {
@@ -46,7 +46,7 @@
 }
 
 .contact-home:hover {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .contact-layout {
@@ -63,7 +63,7 @@
 .contact-intro > span,
 .contact-card-heading > span,
 .contact-success > span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.7px;
@@ -102,7 +102,7 @@
 
 .contact-card {
   background: rgba(255, 255, 255, 0.95);
-  border: 1px solid #e7e4ef;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 18px;
   padding: 38px;
   box-shadow: 0 30px 80px rgba(46, 25, 83, 0.08);
@@ -153,8 +153,8 @@
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  border-color: var(--vorixo-purple-light);
+  box-shadow: 0 0 0 3px rgb(from var(--vorixo-purple) r g b / 0.1);
 }
 
 .contact-submit {
@@ -164,7 +164,7 @@
   padding: 0 17px;
   border: 0;
   border-radius: 9px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -176,7 +176,7 @@
 }
 
 .contact-submit:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 .contact-form-note {
@@ -196,8 +196,8 @@
   height: 54px;
   margin: 0 auto 22px;
   border-radius: 50%;
-  background: #f0eaff;
-  color: #7c3aed;
+  background: var(--vorixo-purple-tint);
+  color: var(--vorixo-purple);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,7 +252,7 @@
 }
 
 .contact-footer a:hover {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 @media (max-width: 850px) {

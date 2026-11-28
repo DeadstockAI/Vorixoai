@@ -7,10 +7,6 @@ import {
 import { Link } from "react-router-dom";
 
 import {
-  onAuthStateChanged,
-} from "firebase/auth";
-
-import {
   doc,
   getDoc,
 } from "firebase/firestore";
@@ -20,11 +16,19 @@ import {
   db,
 } from "../firebase";
 
-import {
-  getInventory,
-} from "../services/inventory";
+import { useLiveInventory } from "../services/liveInventory";
 
 import AppSidebar from "../components/AppSidebar";
+import PlanStrip from "../components/PlanStrip";
+import BusinessScanStatus from "../components/BusinessScanStatus";
+import StoreBenchmark from "../components/StoreBenchmark";
+import WorkspaceConversation from "../components/WorkspaceConversation";
+import { NextRecommendation } from "../components/RecommendationWorkflow";
+import DashboardPreview from "../components/DashboardPreview";
+import { useSalesHistory } from "../services/salesHistory";
+import { recommendationKey } from "../data/recommendationStatus";
+import { useRecommendationQueue } from "../services/recommendationQueue";
+import { DiscountControls, ScanCounter } from "../components/WorkspaceScanTools";
 import "./DashboardPage.css";
 
 function formatMoney(value) {
@@ -36,68 +40,21 @@ function formatMoney(value) {
 }
 
 function DashboardPage() {
-  const [inventory, setInventory] =
-    useState([]);
-
-  const [userData, setUserData] =
-    useState(null);
-
-  const [loading, setLoading] =
-    useState(true);
-
-  const [error, setError] =
-    useState("");
+  const { queue } = useRecommendationQueue();
+  const { user, inventory, loading, error, syncMessage } = useLiveInventory({ refreshStore: true });
+  const [profile, setProfile] = useState(null);
+  const uid = user?.uid;
+  const salesDays = useSalesHistory(uid);
+  const userData = profile?.uid === uid ? profile?.data : null;
 
   useEffect(() => {
-    const unsubscribe =
-      onAuthStateChanged(
-        auth,
-        async (user) => {
-          if (!user) {
-            setLoading(false);
-            return;
-          }
-
-          try {
-            setLoading(true);
-            setError("");
-
-            const [
-              products,
-              userSnapshot,
-            ] = await Promise.all([
-              getInventory(user.uid),
-
-              getDoc(
-                doc(
-                  db,
-                  "users",
-                  user.uid
-                )
-              ),
-            ]);
-
-            setInventory(products);
-
-            if (userSnapshot.exists()) {
-              setUserData(
-                userSnapshot.data()
-              );
-            }
-          } catch (err) {
-            console.error(err);
-
-            setError(
-              "Vorixo couldn't load your dashboard."
-            );
-          } finally {
-            setLoading(false);
-          }
-        }
-      );
-
-    return unsubscribe;
-  }, []);
+    if (!uid) return;
+    let active = true;
+    getDoc(doc(db, "users", uid))
+      .then((snapshot) => { if (active) setProfile({ uid, data: snapshot.data() }); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [uid]);
 
   const analytics = useMemo(() => {
     const totalCost =
@@ -152,7 +109,7 @@ function DashboardPage() {
         0
       );
 
-    const topOpportunity =
+    const opportunities =
       attentionProducts
         .map((product) => ({
           ...product,
@@ -166,7 +123,7 @@ function DashboardPage() {
           (a, b) =>
             b.opportunity -
             a.opportunity
-        )[0] || null;
+        );
 
     const count = inventory.length;
 
@@ -198,9 +155,25 @@ function DashboardPage() {
       atRiskPercentage:
         percentage(atRisk.length),
 
-      topOpportunity,
+      opportunities,
+      topOpportunity: opportunities[0] ?? null,
     };
   }, [inventory]);
+
+  const missingCosts = inventory.some((item) => item.cost == null && item.quantity > 0);
+  const hasSales = inventory.some((item) => Number.isFinite(item.unitsSold));
+  const stats = [
+    { label: "Estimated opportunity", value: hasSales ? formatMoney(analytics.estimatedRecovery) : "—", note: hasSales ? "Rule-based recovery estimate" : "Sales data needed", to: "/recommendations" },
+    { label: "Products needing attention", value: hasSales ? analytics.slowCount + analytics.atRiskCount : "—", note: hasSales ? `${analytics.atRiskCount} at risk · ${analytics.slowCount} slow-moving` : "Sales data needed", to: "/inventory?status=Needs+attention" },
+    { label: "Total inventory", value: inventory.reduce((total, item) => total + item.quantity, 0), note: `${formatMoney(analytics.totalCost)} ${missingCosts ? "known cost" : "cost"} · ${formatMoney(analytics.totalRetailValue)} retail value`, to: "/inventory" },
+  ];
+  const actionsByProduct = new Map(queue?.recommendations.map((item) => [item.id, item]));
+  const rows = analytics.opportunities.slice(0, 3).map((item) => {
+    const action = actionsByProduct.get(item.id);
+    return { name: item.product, activity: item.unitsSold ?? "Unavailable", action: action?.action ?? "Review stock",
+      recovery: formatMoney(item.opportunity), productTo: `/inventory?product=${encodeURIComponent(item.id)}`,
+      actionTo: action ? `/recommendations?focus=${encodeURIComponent(recommendationKey(action))}` : "/recommendations" };
+  });
 
   const displayName =
     userData?.name ||
@@ -224,6 +197,17 @@ function DashboardPage() {
       <AppSidebar />
 
       <main className="dashboard-main">
+        <PlanStrip plan={userData?.plan} />
+        <WorkspaceConversation overview name={displayName} />
+        <div className="workspace-dashboard-placement">
+          <DashboardPreview stats={stats} rows={rows} salesDays={salesDays} activityLabel="Units sold"
+            tableTitle="Top products to review" reportLabel="View all recommendations" reportTo="/recommendations" />
+        </div>
+        {queue && <NextRecommendation recommendations={queue.recommendations} statuses={queue.statuses} to="/recommendations" />}
+        {syncMessage && <p role="status">{syncMessage}</p>}
+        <ScanCounter />
+        <BusinessScanStatus />
+        <DiscountControls />
 
         <header className="dashboard-header">
           <div>
@@ -232,7 +216,7 @@ function DashboardPage() {
             </span>
 
             <h1>
-              Welcome back, {displayName}.
+              Inventory overview
             </h1>
 
             <p>
@@ -249,6 +233,7 @@ function DashboardPage() {
             <span>→</span>
           </Link>
         </header>
+        <StoreBenchmark />
 
         {error && (
           <div className="dashboard-error">
@@ -285,93 +270,6 @@ function DashboardPage() {
           </section>
         ) : (
           <>
-            <section className="dashboard-kpis">
-
-              <article>
-                <div className="dashboard-kpi-top">
-                  <span>
-                    INVENTORY COST
-                  </span>
-
-                  <small>01</small>
-                </div>
-
-                <strong>
-                  {formatMoney(
-                    analytics.totalCost
-                  )}
-                </strong>
-
-                <p>
-                  Capital currently held
-                  in stock
-                </p>
-              </article>
-
-              <article>
-                <div className="dashboard-kpi-top">
-                  <span>
-                    RETAIL VALUE
-                  </span>
-
-                  <small>02</small>
-                </div>
-
-                <strong>
-                  {formatMoney(
-                    analytics.totalRetailValue
-                  )}
-                </strong>
-
-                <p>
-                  Current inventory at
-                  retail price
-                </p>
-              </article>
-
-              <article>
-                <div className="dashboard-kpi-top">
-                  <span>
-                    NEEDS ATTENTION
-                  </span>
-
-                  <small>03</small>
-                </div>
-
-                <strong>
-                  {analytics.slowCount +
-                    analytics.atRiskCount}
-                </strong>
-
-                <p>
-                  Slow-moving or at-risk
-                  products
-                </p>
-              </article>
-
-              <article className="dashboard-kpi-highlight">
-                <div className="dashboard-kpi-top">
-                  <span>
-                    EST. OPPORTUNITY
-                  </span>
-
-                  <small>04</small>
-                </div>
-
-                <strong>
-                  {formatMoney(
-                    analytics.estimatedRecovery
-                  )}
-                </strong>
-
-                <p>
-                  Rule-based recovery
-                  estimate
-                </p>
-              </article>
-
-            </section>
-
             <section className="dashboard-workspace-grid">
 
               <article className="dashboard-insight-card">

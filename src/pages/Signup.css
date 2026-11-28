@@ -3,15 +3,15 @@
   background:
     radial-gradient(
       circle at 12% 20%,
-      rgba(124, 58, 237, 0.11),
+      rgb(from var(--vorixo-purple) r g b / 0.11),
       transparent 32%
     ),
     radial-gradient(
       circle at 88% 75%,
-      rgba(124, 58, 237, 0.08),
+      rgb(from var(--vorixo-purple) r g b / 0.08),
       transparent 30%
     ),
-    #fbfaff;
+    var(--vorixo-purple-surface);
   color: #17171c;
 }
 
@@ -25,7 +25,7 @@
   justify-content: space-between;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid #ebe7f3;
+  border-bottom: 1px solid var(--vorixo-purple-border);
   backdrop-filter: blur(16px);
 }
 
@@ -40,7 +40,7 @@
 }
 
 .onboarding-logo strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .onboarding-nav-right {
@@ -56,7 +56,7 @@
 
 .onboarding-login {
   padding: 9px 14px;
-  border: 1px solid #ded8eb;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 8px;
   background: #ffffff;
   color: #34343a;
@@ -70,9 +70,9 @@
 }
 
 .onboarding-login:hover {
-  border-color: #b9a6ed;
-  background: #faf8ff;
-  color: #6d28d9;
+  border-color: var(--vorixo-purple-light);
+  background: var(--vorixo-purple-surface);
+  color: var(--vorixo-purple);
 }
 
 /* MAIN LAYOUT */
@@ -94,14 +94,14 @@
   background:
     radial-gradient(
       circle at 15% 15%,
-      rgba(124, 58, 237, 0.08),
+      rgb(from var(--vorixo-purple) r g b / 0.08),
       transparent 32%
     ),
     linear-gradient(
       135deg,
-      rgba(124, 58, 237, 0.035),
+      rgb(from var(--vorixo-purple) r g b / 0.035),
       rgba(255, 255, 255, 0.82) 48%,
-      rgba(124, 58, 237, 0.025)
+      rgb(from var(--vorixo-purple) r g b / 0.025)
     );
 }
 
@@ -110,7 +110,7 @@
   max-width: 610px;
   padding: 38px;
   box-sizing: border-box;
-  border: 1px solid #e5deef;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.92);
   box-shadow:
@@ -121,7 +121,7 @@
 .step-label {
   display: inline-block;
   margin-bottom: 13px;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.13em;
@@ -204,13 +204,13 @@
 }
 
 .signup-field input:hover {
-  border-color: #c9bfdd;
+  border-color: var(--vorixo-purple-border);
 }
 
 .signup-field input:focus {
-  border-color: #8b5cf6;
+  border-color: var(--vorixo-purple-light);
   background: #fefeff;
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.08);
+  box-shadow: 0 0 0 4px rgb(from var(--vorixo-purple) r g b / 0.08);
 }
 
 .field-help {
@@ -233,15 +233,15 @@
   border-radius: 9px;
   background: linear-gradient(
     135deg,
-    #7c3aed,
-    #6d28d9
+    var(--vorixo-purple),
+    var(--vorixo-purple)
   );
   color: #ffffff;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 9px 24px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 9px 24px rgb(from var(--vorixo-purple) r g b / 0.18);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
@@ -250,7 +250,7 @@
 
 .create-account-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.25);
+  box-shadow: 0 12px 28px rgb(from var(--vorixo-purple) r g b / 0.25);
 }
 
 .create-account-button:disabled {
@@ -273,17 +273,17 @@
   padding: 70px 50px;
   display: flex;
   box-sizing: border-box;
-  border-left: 1px solid #dfd4fa;
+  border-left: 1px solid var(--vorixo-purple-border);
   background:
     radial-gradient(
       circle at 85% 15%,
-      rgba(124, 58, 237, 0.13),
+      rgb(from var(--vorixo-purple) r g b / 0.13),
       transparent 35%
     ),
     linear-gradient(
       145deg,
-      #f1eaff 0%,
-      #f8f5ff 48%,
+      var(--vorixo-purple-tint) 0%,
+      var(--vorixo-purple-surface) 48%,
       #ffffff 100%
     );
 }
@@ -297,7 +297,7 @@
 .summary-label {
   display: block;
   margin-bottom: 15px;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 0.14em;
@@ -318,7 +318,7 @@
 }
 
 .summary-title-row a {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 10px;
   font-weight: 750;
   text-decoration: none;
@@ -358,12 +358,12 @@
 .summary-divider {
   height: 1px;
   margin: 29px 0;
-  background: rgba(124, 58, 237, 0.13);
+  background: rgb(from var(--vorixo-purple) r g b / 0.13);
 }
 
 .summary-message {
   padding: 17px;
-  border: 1px solid #ddd1fb;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.7);
 }
@@ -375,7 +375,7 @@
 
 .summary-message strong {
   margin-bottom: 5px;
-  color: #4c1d95;
+  color: var(--vorixo-purple-hover);
   font-size: 11px;
 }
 
@@ -392,7 +392,7 @@
   padding-top: 24px;
   display: flex;
   gap: 11px;
-  border-top: 1px solid rgba(124, 58, 237, 0.12);
+  border-top: 1px solid rgb(from var(--vorixo-purple) r g b / 0.12);
 }
 
 .security-icon {
@@ -402,8 +402,8 @@
   display: grid;
   place-items: center;
   border-radius: 7px;
-  background: #e8defe;
-  color: #6d28d9;
+  background: var(--vorixo-purple-border);
+  color: var(--vorixo-purple);
   font-size: 10px;
   font-weight: 850;
 }
@@ -433,10 +433,10 @@
   background:
     radial-gradient(
       circle at center,
-      rgba(124, 58, 237, 0.1),
+      rgb(from var(--vorixo-purple) r g b / 0.1),
       transparent 38%
     ),
-    #fbfaff;
+    var(--vorixo-purple-surface);
 }
 
 .invalid-plan-card {
@@ -444,7 +444,7 @@
   max-width: 500px;
   padding: 45px;
   box-sizing: border-box;
-  border: 1px solid #e2d8f5;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 17px;
   background: #ffffff;
   text-align: center;
@@ -472,7 +472,7 @@
   align-items: center;
   gap: 20px;
   border-radius: 9px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: #ffffff;
   text-decoration: none;
   font-size: 12px;
@@ -480,7 +480,7 @@
 }
 
 .primary-onboarding-button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 /* RESPONSIVE */
@@ -492,7 +492,7 @@
 
   .signup-summary {
     padding: 45px 8%;
-    border-top: 1px solid #dfd4fa;
+    border-top: 1px solid var(--vorixo-purple-border);
     border-left: none;
   }
 

@@ -1,256 +1,68 @@
-import "./Pricing.css";
 import { Link } from "react-router-dom";
+import { plans } from "../data/plans";
+import { planLimits } from "../data/planLimits";
+import "./Pricing.css";
+
+const features = [
+  "Product catalog and CSV inventory upload",
+  "Inventory health and executive dashboard with daily sales lookup",
+  "Store score compared with similar stores",
+  "AI recommendations with step-by-step instructions",
+  "Ask Vorixo with saved conversation history",
+];
+
+const previews = {
+  pro: "Single-store Shopify sync (development setup)",
+  "pro-plus": "Demo markdown actions",
+  business: "Twice-daily automated scans and discount proposals for approval (connected workspace setup required)",
+};
 
 function Pricing() {
   return (
     <section className="pricing" id="pricing">
       <div className="pricing-header">
-        <span className="pricing-tag">
-          PRICING
-        </span>
-
-        <h2>
-          Simple pricing for
-          <span> every business.</span>
-        </h2>
-
-        <p>
-          Start with Vorixo, understand your
-          inventory, and move to a paid plan
-          when billing launches.
-        </p>
+        <span className="pricing-tag">PRICING</span>
+        <h2>Simple pricing for<span> every business.</span></h2>
+        <p>An AI scan reviews your inventory in one run and suggests what to do about slow-selling or at-risk products. Monthly scan limits reset on the first day of each UTC month.</p>
       </div>
 
       <div className="pricing-grid">
-        {/* FREE TRIAL */}
-        <div className="pricing-card">
-          <div>
-            <h3>30 Day Trial</h3>
+        {Object.entries(plans).map(([id, plan]) => {
+          const trial = id === "trial";
+          const limits = planLimits[id];
+          const period = trial ? "during the trial" : "per month";
+          const included = id === "pro-plus" ? "Everything in Pro, plus" : id === "business" ? "Everything in Pro Plus, plus" : null;
+          const items = [
+            ...(included ? [included] : []),
+            `${limits.scans} AI scans ${period}`,
+            `${limits.questions} AI questions ${period}`,
+            `Up to ${limits.productsPerScan} products per scan`,
+            `Up to ${limits.recommendations} recommendations per scan`,
+            ...(!included ? features : []),
+            ...(id === "pro-plus" ? ["Demand forecasting", "Scan history and discount controls"] : []),
+            ...(id === "business" ? ["Marketing planner for Google Ads, email, and social campaigns"] : []),
+          ];
 
-            <div className="pricing-price">
-              <strong>$0</strong>
-              <span>for 30 days</span>
+          return (
+            <div key={id} className={id === "pro" ? "pricing-card popular" : "pricing-card"}>
+              {id === "pro" && <div className="badge">MOST POPULAR</div>}
+              <div>
+                <h3>{plan.name}</h3>
+                <div className="pricing-price">
+                  <strong>{plan.price}</strong>
+                  <span>{trial ? "for 30 days" : "/ month"}</span>
+                </div>
+                <p className="plan-description">{plan.description}</p>
+                <div className="pricing-divider" />
+                <ul>{items.map((feature) => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+                {previews[id] && <p className="pricing-preview">{previews[id]}</p>}
+              </div>
+              <Link to={`/signup?plan=${id}`} className="pricing-button">
+                {trial ? "Start Free Trial" : "Get Started"} <span aria-hidden="true">→</span>
+              </Link>
             </div>
-
-            <p className="plan-description">
-              Explore Vorixo with your own inventory
-              before choosing a paid plan.
-            </p>
-
-            <div className="pricing-divider" />
-
-            <ul>
-              <li>
-                <span>✓</span>
-                Up to 500 Products
-              </li>
-
-              <li>
-                <span>✓</span>
-                CSV Inventory Upload
-              </li>
-
-              <li>
-                <span>✓</span>
-                Inventory Health Analysis
-              </li>
-
-              <li>
-                <span>✓</span>
-                Executive Dashboard
-              </li>
-            </ul>
-          </div>
-
-          <Link
-            to="/signup?plan=trial"
-            className="pricing-button"
-          >
-            Start Free Trial
-            <span>→</span>
-          </Link>
-        </div>
-
-        {/* PRO */}
-        <div className="pricing-card popular">
-          <div className="badge">
-            MOST POPULAR
-          </div>
-
-          <div>
-            <h3>Pro</h3>
-
-            <div className="pricing-price">
-              <strong>$20</strong>
-              <span>/ month</span>
-            </div>
-
-            <p className="plan-description">
-              Built for growing businesses that
-              want deeper inventory intelligence.
-            </p>
-
-            <div className="pricing-divider" />
-
-            <ul>
-              <li>
-                <span>✓</span>
-                Unlimited Products
-              </li>
-
-              <li>
-                <span>✓</span>
-                CSV Inventory Upload
-              </li>
-
-              <li>
-                <span>✓</span>
-                Inventory Health Analysis
-              </li>
-
-              <li>
-                <span>✓</span>
-                Executive Dashboard
-              </li>
-
-              <li>
-                <span>✓</span>
-                AI Recommendations Coming Soon
-              </li>
-
-              <li>
-                <span>✓</span>
-                Shopify Connection Coming Soon
-              </li>
-            </ul>
-          </div>
-
-          <Link
-            to="/signup?plan=pro"
-            className="pricing-button"
-          >
-            Join Beta
-            <span>→</span>
-          </Link>
-        </div>
-
-        {/* PRO PLUS */}
-        <div className="pricing-card">
-          <div>
-            <h3>Pro Plus</h3>
-
-            <div className="pricing-price">
-              <strong>$50</strong>
-              <span>/ month</span>
-            </div>
-
-            <p className="plan-description">
-              Advanced tools planned for businesses
-              managing larger inventories.
-            </p>
-
-            <div className="pricing-divider" />
-
-            <ul>
-              <li>
-                <span>✓</span>
-                Everything in Pro
-              </li>
-
-              <li>
-                <span>✓</span>
-                Advanced Analysis
-              </li>
-
-              <li>
-                <span>✓</span>
-                Inventory Opportunity Tracking
-              </li>
-
-              <li>
-                <span>✓</span>
-                Automated Sync Coming Soon
-              </li>
-
-              <li>
-                <span>✓</span>
-                Forecasting Coming Soon
-              </li>
-
-              <li>
-                <span>✓</span>
-                Reports Coming Soon
-              </li>
-            </ul>
-          </div>
-
-          <Link
-            to="/signup?plan=pro-plus"
-            className="pricing-button"
-          >
-            Join Beta
-            <span>→</span>
-          </Link>
-        </div>
-
-        {/* BUSINESS */}
-        <div className="pricing-card">
-          <div>
-            <h3>Business</h3>
-
-            <div className="pricing-price">
-              <strong>$150</strong>
-              <span>/ month</span>
-            </div>
-
-            <p className="plan-description">
-              Built for larger operations that need
-              more advanced inventory intelligence.
-            </p>
-
-            <div className="pricing-divider" />
-
-            <ul>
-              <li>
-                <span>✓</span>
-                Everything in Pro Plus
-              </li>
-
-              <li>
-                <span>✓</span>
-                Larger Inventory Workspaces
-              </li>
-
-              <li>
-                <span>✓</span>
-                Advanced Inventory Analysis
-              </li>
-
-              <li>
-                <span>✓</span>
-                Custom Reporting Coming Soon
-              </li>
-
-              <li>
-                <span>✓</span>
-                Advanced Integrations Coming Soon
-              </li>
-
-              <li>
-                <span>✓</span>
-                Priority Support
-              </li>
-            </ul>
-          </div>
-
-          <Link
-            to="/signup?plan=business"
-            className="pricing-button"
-          >
-            Join Beta
-            <span>→</span>
-          </Link>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

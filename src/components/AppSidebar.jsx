@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { hasDemandForecast } from "../data/growthTools";
+import { workspaceRequest } from "../services/workspace";
 import { logoutUser } from "../services/auth";
 import "./AppSidebar.css";
 
@@ -7,6 +9,16 @@ function AppSidebar() {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const [plan, setPlan] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    workspaceRequest("billing", { action: "status" })
+      .then(({ plan }) => { if (active) setPlan(plan); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [location.pathname]);
 
   function isActive(path) {
     return location.pathname === path;
@@ -122,15 +134,26 @@ function AppSidebar() {
               </div>
             </Link>
 
+            {hasDemandForecast(plan) && (
+              <Link to="/forecast" onClick={closeMenu} className={isActive("/forecast") ? "active" : ""}>
+                <div><strong>Demand Forecast</strong><small>Projected unit sales</small></div>
+              </Link>
+            )}
+            {plan === "business" && (
+              <Link to="/marketing" onClick={closeMenu} className={isActive("/marketing") ? "active" : ""}>
+                <div><strong>Marketing</strong><small>Campaign drafts</small></div>
+              </Link>
+            )}
+
             <Link
-              to="/upload"
+              to="/connect-store"
               onClick={closeMenu}
-              className={isActive("/upload") ? "active" : ""}
+              className={isActive("/connect-store") || isActive("/upload") ? "active" : ""}
             >
               <span className="sidebar-number">04</span>
               <div>
-                <strong>Upload Inventory</strong>
-                <small>Import CSV data</small>
+                <strong>Connect store</strong>
+                <small>Sync or import inventory</small>
               </div>
             </Link>
 

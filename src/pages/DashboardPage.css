@@ -21,7 +21,7 @@
 
 .dashboard-eyebrow,
 .dashboard-section-label {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 1.25px;
@@ -79,12 +79,12 @@
 }
 
 .dashboard-kpi-highlight {
-  border-color: #ddd2ff !important;
+  border-color: var(--vorixo-purple-border) !important;
   background:
     linear-gradient(
       145deg,
       #ffffff,
-      #faf8ff
+      var(--vorixo-purple-surface)
     ) !important;
 }
 
@@ -116,7 +116,7 @@
 }
 
 .dashboard-kpi-highlight > strong {
-  color: #6d28d9 !important;
+  color: var(--vorixo-purple) !important;
 }
 
 .dashboard-kpis article > p {
@@ -199,14 +199,14 @@
   gap: 30px;
   margin-top: 27px;
   padding: 20px;
-  border: 1px solid #e8e2fa;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 9px;
-  background: #faf8ff;
+  background: var(--vorixo-purple-surface);
 }
 
 .dashboard-ai-box > div > span {
   display: block;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 8px;
   font-weight: 850;
   letter-spacing: 1px;
@@ -230,7 +230,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #6d28d9;
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 800;
   text-decoration: none;
@@ -334,14 +334,14 @@
 .dashboard-opportunity-right > strong {
   display: block;
   margin-top: 6px;
-  color: #6d28d9;
+  color: var(--vorixo-purple);
   font-size: 22px;
 }
 
 .dashboard-opportunity-right a {
   display: inline-block;
   margin-top: 8px;
-  color: #6d28d9;
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 800;
   text-decoration: none;
@@ -364,13 +364,13 @@
   place-items: center;
   margin: 0 auto 19px;
   border-radius: 10px;
-  background: #f1ecff;
-  color: #7c3aed;
+  background: var(--vorixo-purple-tint);
+  color: var(--vorixo-purple);
   font-size: 24px;
 }
 
 .dashboard-empty > span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 8px;
   font-weight: 850;
   letter-spacing: 1px;
@@ -397,7 +397,7 @@
   margin-top: 22px;
   padding: 0 17px;
   border-radius: 7px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: #ffffff;
   font-size: 10px;
   font-weight: 800;
@@ -430,7 +430,7 @@
 }
 
 .dashboard-loading-mark span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .dashboard-loading p {

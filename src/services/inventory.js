@@ -3,6 +3,7 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  onSnapshot,
   setDoc,
 } from "firebase/firestore";
 
@@ -69,8 +70,27 @@ export function cleanInventoryProduct(product) {
     unitsSold: cleanNumber(product.unitsSold),
   };
 
-  cleanedProduct.status =
-    calculateInventoryStatus(cleanedProduct);
+  if (typeof product.imageUrl === "string" && product.imageUrl.trim()) {
+    try {
+      const imageUrl = new URL(product.imageUrl);
+      if (["https:", "http:"].includes(imageUrl.protocol) && !imageUrl.username && !imageUrl.password) {
+        cleanedProduct.imageUrl = imageUrl.href;
+      }
+    } catch {
+      // Ignore malformed optional image URLs.
+    }
+  }
+
+  if (["shopify", "standalone"].includes(product.source)) {
+    cleanedProduct.source = product.source;
+    if (product.unitsSold == null) cleanedProduct.unitsSold = null;
+    if (product.cost == null) cleanedProduct.cost = null;
+    if (product.salesWindowDays === 30) cleanedProduct.salesWindowDays = 30;
+  }
+
+  cleanedProduct.status = cleanedProduct.unitsSold == null
+    ? "Sales unavailable"
+    : calculateInventoryStatus(cleanedProduct);
 
   cleanedProduct.inventoryCost =
     cleanedProduct.quantity * cleanedProduct.cost;
@@ -116,7 +136,7 @@ export async function saveInventory(userId, products) {
 
   if (!existingSnapshot.empty) {
     await Promise.all(
-      existingSnapshot.docs.map((item) =>
+      existingSnapshot.docs.filter((item) => !/^(shopify|standalone)-/.test(item.id)).map((item) =>
         deleteDoc(item.ref)
       )
     );
@@ -170,6 +190,15 @@ export async function getInventory(userId) {
 
   const snapshot = await getDocs(inventoryRef);
 
+  return inventoryFromSnapshot(snapshot);
+}
+
+export function watchInventory(userId, onChange, onError) {
+  return onSnapshot(collection(db, "users", userId, "inventory"),
+    (snapshot) => onChange(inventoryFromSnapshot(snapshot)), onError);
+}
+
+function inventoryFromSnapshot(snapshot) {
   return snapshot.docs.map((item) => {
     const data = cleanInventoryProduct(
       item.data()
@@ -203,7 +232,7 @@ export async function clearInventory(userId) {
   }
 
   await Promise.all(
-    snapshot.docs.map((item) =>
+    snapshot.docs.filter((item) => !/^(shopify|standalone)-/.test(item.id)).map((item) =>
       deleteDoc(item.ref)
     )
   );

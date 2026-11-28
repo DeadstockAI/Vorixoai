@@ -121,6 +121,7 @@ function parseCSV(text) {
     cost: headers.indexOf("cost"),
     price: headers.indexOf("price"),
     unitsSold: headers.indexOf("unitssold"),
+    imageUrl: headers.indexOf("imageurl"),
   };
 
   const products = [];
@@ -148,6 +149,7 @@ function parseCSV(text) {
       cost: values[indexes.cost],
       price: values[indexes.price],
       unitsSold: values[indexes.unitsSold],
+      imageUrl: values[indexes.imageUrl],
     });
 
     products.push(product);

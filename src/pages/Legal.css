@@ -3,7 +3,7 @@
   background:
     radial-gradient(
       circle at 50% -10%,
-      rgba(124, 58, 237, 0.09),
+      rgb(from var(--vorixo-purple) r g b / 0.09),
       transparent 32%
     ),
     #ffffff;
@@ -36,7 +36,7 @@
 }
 
 .legal-logo strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .legal-home {
@@ -47,7 +47,7 @@
 }
 
 .legal-home:hover {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .legal-container {
@@ -65,7 +65,7 @@
 .legal-heading > span {
   display: block;
   margin-bottom: 13px;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.7px;
@@ -111,14 +111,14 @@
 .legal-link {
   display: inline-block;
   margin-top: 14px;
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   text-decoration: none;
   font-size: 13px;
   font-weight: 700;
 }
 
 .legal-link:hover {
-  color: #6d28d9;
+  color: var(--vorixo-purple);
 }
 
 .legal-footer {
@@ -145,7 +145,7 @@
 }
 
 .legal-footer a:hover {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 @media (max-width: 650px) {

@@ -19,7 +19,7 @@
 }
 
 .table-header button{
-  background:#6D28D9;
+  background:var(--vorixo-purple);
   color:white;
   border:none;
   padding:10px 18px;

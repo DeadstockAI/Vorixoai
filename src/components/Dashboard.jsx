@@ -4,7 +4,7 @@ import ExecutiveSummary from "../components/ExecutiveSummary";
 import RecommendationsTable from "../components/RecommendationsTable";
 import AIExecutiveReport from "../components/AIExecutiveReport";
 
-import { useInventory } from "../data/InventoryContext";
+import { useInventory } from "../data/InventoryState";
 
 function DashboardPage() {
   const { analysis } = useInventory();
@@ -15,7 +15,7 @@ function DashboardPage() {
 
       <div
         style={{
-          background: "#f7f5ff",
+          background: "var(--vorixo-purple-surface)",
           minHeight: "100vh",
           padding: "40px",
         }}
@@ -64,7 +64,7 @@ function DashboardPage() {
                   ? `$${analysis.recoverableCash.toLocaleString()}`
                   : "$0"
               }
-              color="#7c3aed"
+              color="var(--vorixo-purple)"
             />
 
             <Card

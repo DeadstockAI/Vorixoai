@@ -3,13 +3,13 @@
   background:
     radial-gradient(
       circle at 75% 45%,
-      rgba(124, 58, 237, 0.12),
+      rgb(from var(--vorixo-purple) r g b / 0.12),
       transparent 30%
     ),
     linear-gradient(
       180deg,
       #ffffff,
-      #faf8ff
+      var(--vorixo-purple-surface)
     );
   color: #18181b;
 }
@@ -34,7 +34,7 @@
 }
 
 .not-found-logo strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .not-found-nav-link {
@@ -45,7 +45,7 @@
 }
 
 .not-found-nav-link:hover {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .not-found-main {
@@ -65,8 +65,8 @@
   display: inline-block;
   padding: 8px 13px;
   border-radius: 999px;
-  background: #f3e8ff;
-  color: #7c3aed;
+  background: var(--vorixo-purple-tint);
+  color: var(--vorixo-purple);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 1.2px;
@@ -92,7 +92,7 @@
 }
 
 .not-found-number strong {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 .not-found-content h1 {
@@ -137,15 +137,15 @@
 .not-found-primary {
   gap: 14px;
   padding: 0 18px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: #ffffff;
   box-shadow:
     0 12px 25px
-    rgba(124, 58, 237, 0.2);
+    rgb(from var(--vorixo-purple) r g b / 0.2);
 }
 
 .not-found-primary:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 .not-found-secondary {
@@ -156,8 +156,8 @@
 }
 
 .not-found-secondary:hover {
-  border-color: #cfc6e8;
-  color: #6d28d9;
+  border-color: var(--vorixo-purple-border);
+  color: var(--vorixo-purple);
 }
 
 .not-found-visual {
@@ -172,7 +172,7 @@
 .not-found-orbit {
   position: absolute;
   border: 1px solid
-    rgba(124, 58, 237, 0.15);
+    rgb(from var(--vorixo-purple) r g b / 0.15);
   border-radius: 50%;
 }
 
@@ -194,12 +194,12 @@
   height: 135px;
   display: grid;
   place-items: center;
-  border: 1px solid #ded5f8;
+  border: 1px solid var(--vorixo-purple-border);
   border-radius: 28px;
   background: #ffffff;
   box-shadow:
     0 25px 70px
-    rgba(124, 58, 237, 0.14);
+    rgb(from var(--vorixo-purple) r g b / 0.14);
   transform: rotate(-7deg);
 }
 
@@ -221,7 +221,7 @@
   transform:
     translateX(17px)
     rotate(7deg);
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 }
 
 @media (max-width: 850px) {

@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
 
+const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL?.trim();
+const supportAvailable = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail ?? "");
+
 function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -11,11 +14,10 @@ function Contact() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    /*
-      This is only the front-end contact form for now.
-      Later we can connect this to a real email service.
-    */
-
+    if (!supportAvailable) return;
+    const subject = encodeURIComponent("Vorixo support request");
+    const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}\n${email.trim()}`);
+    window.location.href = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
     setSent(true);
   }
 
@@ -72,11 +74,10 @@ function Contact() {
 
               <span>MESSAGE READY</span>
 
-              <h2>Thanks for reaching out.</h2>
+              <h2>Your email draft is ready.</h2>
 
               <p>
-                The contact form design is working. We'll connect actual
-                email delivery before launch.
+                Send the draft from your email app to {supportEmail}.
               </p>
 
               <button
@@ -137,13 +138,13 @@ function Contact() {
                   />
                 </div>
 
-                <button className="contact-submit" type="submit">
-                  <span>Send message</span>
+                <button className="contact-submit" type="submit" disabled={!supportAvailable}>
+                  <span>Open email draft</span>
                   <span>→</span>
                 </button>
 
                 <p className="contact-form-note">
-                  Email delivery will be connected before public launch.
+                  {supportAvailable ? `Support email: ${supportEmail}` : "The beta support inbox is still being set up."}
                 </p>
               </form>
             </>

@@ -22,7 +22,7 @@
 
   padding: 14px;
 
-  border: 1px solid #ddd5f3;
+  border: 1px solid var(--vorixo-purple-border);
 
   border-radius: 12px;
 
@@ -50,9 +50,9 @@
 
   border-radius: 8px;
 
-  background: #f2edff;
+  background: var(--vorixo-purple-tint);
 
-  color: #7c3aed;
+  color: var(--vorixo-purple);
 
   font-size: 15px;
 
@@ -93,7 +93,7 @@
 
   border-radius: 7px;
 
-  background: #7c3aed;
+  background: var(--vorixo-purple);
 
   color: #ffffff;
 
@@ -107,7 +107,7 @@
 }
 
 .update-notice button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 @keyframes update-notice-in {

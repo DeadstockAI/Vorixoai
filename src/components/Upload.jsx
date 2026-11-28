@@ -1,4 +1,4 @@
-import { useInventory } from "../data/InventoryContext";
+import { useInventory } from "../data/InventoryState";
 import demoInventory from "../data/demoInventory";
 
 function Upload() {
@@ -26,7 +26,7 @@ function Upload() {
       <button
         onClick={loadDemo}
         style={{
-          background: "#7c3aed",
+          background: "var(--vorixo-purple)",
           color: "white",
           border: "none",
           padding: "16px 30px",

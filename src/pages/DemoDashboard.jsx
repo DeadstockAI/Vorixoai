@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
 import demoInventory from "../data/demoInventory";
-import "./DemoDashboard.css";
+import { demoRecommendations } from "../data/demoRecommendations";
+import { recommendationKey } from "../data/recommendationStatus";
+import DashboardPreview from "../components/DashboardPreview";
+import { DemoStoreBenchmark } from "../components/StoreBenchmark";
+import { scoreAgainstAverage } from "../data/storeBenchmarks";
+import DemoWorkspace from "./DemoWorkspace";
+import { getDemoSales } from "../data/salesSeries";
+
+const demoSalesDays = getDemoSales();
 
 function money(value) {
   return new Intl.NumberFormat("en-US", {
@@ -11,6 +19,10 @@ function money(value) {
 }
 
 function DemoDashboard() {
+  const sold = demoInventory.reduce((total, item) => total + item.unitsSold, 0);
+  const inStock = demoInventory.reduce((total, item) => total + item.quantity, 0);
+  const sellThrough = sold / (sold + inStock);
+  const sampleAverage = 0.24;
   const inventoryCost = demoInventory.reduce(
     (total, item) =>
       total + item.quantity * item.cost,
@@ -38,12 +50,12 @@ function DemoDashboard() {
   const needsAttention =
     atRisk.length + slowMoving.length;
 
+  const estimateRecovery = (item) => item.quantity * item.price * 0.6;
   const estimatedOpportunity = [
     ...atRisk,
     ...slowMoving,
   ].reduce(
-    (total, item) =>
-      total + item.quantity * item.price * 0.6,
+    (total, item) => total + estimateRecovery(item),
     0
   );
 
@@ -52,485 +64,102 @@ function DemoDashboard() {
       (amount / demoInventory.length) * 100
     );
 
-  const recommendations = [
-    {
-      priority: "High",
-      product: "Classic Canvas Backpack",
-      action: "Test a 15–20% markdown",
-      reason:
-        "Inventory is high compared with the number of units sold in this sample dataset.",
-      opportunity: 1296,
-    },
-    {
-      priority: "High",
-      product: "Everyday Desk Lamp",
-      action: "Bundle with a complementary item",
-      reason:
-        "This sample product has significant remaining inventory and low unit movement.",
-      opportunity: 1188,
-    },
-    {
-      priority: "Medium",
-      product: "Travel Bottle Set",
-      action: "Feature in a short promotion",
-      reason:
-        "The product is moving, but more slowly than healthier items in this demo inventory.",
-      opportunity: 756,
-    },
+  const topProducts = [...demoInventory]
+    .sort((first, second) => second.unitsSold - first.unitsSold)
+    .slice(0, 5);
+
+  const healthGroups = [
+    { label: "Healthy", count: healthy.length, tone: "healthy" },
+    { label: "Slow Moving", count: slowMoving.length, tone: "slow" },
+    { label: "At Risk", count: atRisk.length, tone: "risk" },
   ];
 
+  const metrics = [
+    { label: "Estimated opportunity", value: money(estimatedOpportunity), note: "Illustrative recovery estimate", to: "/demo/recommendations" },
+    { label: "Products needing attention", value: needsAttention, note: `${atRisk.length} at risk · ${slowMoving.length} slow-moving`, to: "/demo/inventory?status=Needs+attention" },
+    { label: "Total inventory", value: inStock, note: `${money(inventoryCost)} cost · ${money(retailValue)} retail value`, to: "/demo/inventory" },
+  ];
+  const rows = demoRecommendations.slice(0, 3).map((item) => ({
+    name: item.product,
+    activity: item.unitsSold,
+    action: item.action,
+    recovery: money(estimateRecovery(item)),
+    productTo: `/demo/inventory?product=${item.id}`,
+    actionTo: `/demo/recommendations?focus=${encodeURIComponent(recommendationKey(item))}`,
+  }));
+
   return (
-    <div className="demo-shell">
-      <aside className="demo-sidebar">
+    <DemoWorkspace page="Overview" dashboard={(
+      <DashboardPreview stats={metrics} rows={rows} salesDays={demoSalesDays} sampleSales activityLabel="Units sold"
+        tableTitle="Top products to review"
+        reportLabel="View all recommendations" reportTo="/demo/recommendations" />
+    )}>
+      <header className="demo-header">
         <div>
-          <Link to="/" className="demo-brand">
-            <span>Vori</span>
-            <strong>x</strong>
-            <span>o</span>
-            <strong>AI</strong>
-          </Link>
-
-          <div className="demo-mode">
-            <span>INTERACTIVE DEMO</span>
-            <strong>Sample Workspace</strong>
-            <p>
-              This workspace uses example
-              inventory data.
-            </p>
-          </div>
-
-          <nav className="demo-nav">
-            <Link
-              to="/demo"
-              className="active"
-            >
-              <span>01</span>
-
-              <div>
-                <strong>Overview</strong>
-                <small>
-                  Business summary
-                </small>
-              </div>
-            </Link>
-
-            <Link to="/demo/inventory">
-              <span>02</span>
-
-              <div>
-                <strong>Inventory</strong>
-                <small>
-                  Explore sample products
-                </small>
-              </div>
-            </Link>
-
-            <a href="#demo-recommendations">
-              <span>03</span>
-
-              <div>
-                <strong>
-                  Recommendations
-                </strong>
-                <small>
-                  Sample opportunities
-                </small>
-              </div>
-            </a>
-          </nav>
+          <h1>Inventory overview</h1>
+          <p>Track stock value, spot at-risk products, and decide what to review first.</p>
         </div>
+        <Link to="/demo/inventory" className="demo-button demo-button-primary">
+          Explore inventory <span aria-hidden="true">→</span>
+        </Link>
+      </header>
 
-        <div className="demo-sidebar-bottom">
-          <div className="demo-data-status">
-            <span />
+      <DemoStoreBenchmark report={{
+        demo: true,
+        sellThrough: Math.round(sellThrough * 1000) / 10,
+        average: sampleAverage * 100,
+        score: scoreAgainstAverage(sellThrough, sampleAverage),
+      }} />
 
+      <div className="demo-dashboard-grid">
+        <section className="demo-panel demo-insight">
+          <h2>Where to focus</h2>
+          <p>{needsAttention} of {demoInventory.length} products are slow-moving or at risk.</p>
+          <div className="demo-insight-action">
             <div>
-              <strong>Demo data</strong>
-              <small>
-                No customer data used
-              </small>
+              <span>Start with at-risk stock</span>
+              <small>Review markdowns and bundles for inventory with low sales.</small>
             </div>
+            <Link to="/demo/recommendations" className="demo-button">View actions <span aria-hidden="true">→</span></Link>
           </div>
+        </section>
 
-          <Link to="/#pricing">
-            Start with Vorixo
-            <span>→</span>
-          </Link>
+        <section className="demo-panel">
+          <div className="demo-panel-heading">
+            <h2>Inventory health</h2>
+            <span>{demoInventory.length} products</span>
+          </div>
+          <div className="demo-health-track" aria-hidden="true">
+            {healthGroups.map(({ label, count, tone }) => (
+              <span key={label} className={tone} style={{ flexGrow: count }} />
+            ))}
+          </div>
+          <ul className="demo-health-legend">
+            {healthGroups.map(({ label, count, tone }) => (
+              <li key={label}>
+                <Link to={"/demo/inventory?" + new URLSearchParams({ status: label })}><i className={tone} aria-hidden="true" />{label}</Link>
+                <strong>{count} <small>· {percentage(count)}%</small></strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-          <Link
-            to="/"
-            className="demo-back-link"
-          >
-            ← Back to website
-          </Link>
+      <section className="demo-panel" aria-labelledby="demo-top-products">
+        <div className="demo-section-heading">
+          <h2 id="demo-top-products">Top 5 products</h2>
+          <p>Ranked by units sold in the sample inventory.</p>
         </div>
-      </aside>
-
-      <main className="demo-main">
-        <div className="demo-topbar">
-          <div>
-            <span>VORIXO PRODUCT DEMO</span>
-            <strong>
-              Sample Inventory Workspace
-            </strong>
-          </div>
-
-          <div className="demo-top-actions">
-            <span className="demo-badge">
-              DEMO DATA
-            </span>
-
-            <Link to="/#pricing">
-              Start Free Trial
-              <span>→</span>
-            </Link>
-          </div>
-        </div>
-
-        <header className="demo-header">
-          <div>
-            <span className="demo-eyebrow">
-              EXECUTIVE OVERVIEW
-            </span>
-
-            <h1>
-              See what Vorixo can uncover.
-            </h1>
-
-            <p>
-              Explore a sample inventory
-              workspace and see how Vorixo
-              organizes inventory signals into
-              clear business insights.
-            </p>
-          </div>
-
-          <Link
-            to="/demo/inventory"
-            className="demo-inventory-button"
-          >
-            Explore inventory
-            <span>→</span>
-          </Link>
-        </header>
-
-        <section className="demo-stats">
-          <article>
-            <div>
-              <span>INVENTORY COST</span>
-              <small>01</small>
-            </div>
-
-            <strong>
-              {money(inventoryCost)}
-            </strong>
-
-            <p>
-              Capital represented by the
-              sample inventory
-            </p>
-          </article>
-
-          <article>
-            <div>
-              <span>RETAIL VALUE</span>
-              <small>02</small>
-            </div>
-
-            <strong>
-              {money(retailValue)}
-            </strong>
-
-            <p>
-              Sample inventory at listed
-              retail prices
-            </p>
-          </article>
-
-          <article>
-            <div>
-              <span>NEEDS ATTENTION</span>
-              <small>03</small>
-            </div>
-
-            <strong>
-              {needsAttention}
-            </strong>
-
-            <p>
-              Sample products marked slow or
-              at risk
-            </p>
-          </article>
-
-          <article className="demo-stat-purple">
-            <div>
-              <span>EST. OPPORTUNITY</span>
-              <small>04</small>
-            </div>
-
-            <strong>
-              {money(estimatedOpportunity)}
-            </strong>
-
-            <p>
-              Demonstration opportunity
-              estimate
-            </p>
-          </article>
-        </section>
-
-        <section className="demo-dashboard-grid">
-          <article className="demo-insight">
-            <div className="demo-section-heading">
-              <div>
-                <span>INVENTORY SIGNAL</span>
-                <h2>
-                  Focus attention where it
-                  matters.
-                </h2>
-              </div>
-
-              <span className="demo-sample-label">
-                SAMPLE ANALYSIS
-              </span>
-            </div>
-
-            <p className="demo-insight-copy">
-              In this example dataset,{" "}
-              <strong>{needsAttention}</strong>{" "}
-              products are classified as
-              slow-moving or at risk. Vorixo
-              surfaces those products so a
-              business can decide what to
-              review first.
-            </p>
-
-            <div className="demo-opportunity-box">
-              <div>
-                <span>
-                  SAMPLE OPPORTUNITY
-                </span>
-
-                <strong>
-                  {money(
-                    estimatedOpportunity
-                  )}
-                </strong>
-
-                <p>
-                  Illustrative estimate based
-                  on this demo inventory.
-                </p>
-              </div>
-
-              <a href="#demo-recommendations">
-                View recommendations
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-
-          <article className="demo-health">
-            <span>INVENTORY HEALTH</span>
-
-            <h2>Sample product status</h2>
-
-            <div className="demo-health-item">
-              <div>
-                <span>Healthy</span>
-                <strong>
-                  {percentage(
-                    healthy.length
-                  )}
-                  %
-                </strong>
-              </div>
-
-              <div className="demo-health-track">
-                <span
-                  className="demo-health-good"
-                  style={{
-                    width: `${percentage(
-                      healthy.length
-                    )}%`,
-                  }}
-                />
-              </div>
-
-              <small>
-                {healthy.length} products
-              </small>
-            </div>
-
-            <div className="demo-health-item">
-              <div>
-                <span>Slow Moving</span>
-                <strong>
-                  {percentage(
-                    slowMoving.length
-                  )}
-                  %
-                </strong>
-              </div>
-
-              <div className="demo-health-track">
-                <span
-                  className="demo-health-slow"
-                  style={{
-                    width: `${percentage(
-                      slowMoving.length
-                    )}%`,
-                  }}
-                />
-              </div>
-
-              <small>
-                {slowMoving.length} products
-              </small>
-            </div>
-
-            <div className="demo-health-item">
-              <div>
-                <span>At Risk</span>
-                <strong>
-                  {percentage(
-                    atRisk.length
-                  )}
-                  %
-                </strong>
-              </div>
-
-              <div className="demo-health-track">
-                <span
-                  className="demo-health-risk"
-                  style={{
-                    width: `${percentage(
-                      atRisk.length
-                    )}%`,
-                  }}
-                />
-              </div>
-
-              <small>
-                {atRisk.length} products
-              </small>
-            </div>
-          </article>
-        </section>
-
-        <section
-          className="demo-recommendations"
-          id="demo-recommendations"
-        >
-          <div className="demo-recommendations-header">
-            <div>
-              <span>
-                SAMPLE RECOMMENDATIONS
-              </span>
-
-              <h2>
-                From inventory signals to
-                action.
-              </h2>
-
-              <p>
-                These are example
-                recommendations created for
-                the demo—not live AI results.
-              </p>
-            </div>
-
-            <Link to="/#pricing">
-              Analyze your inventory
-              <span>→</span>
-            </Link>
-          </div>
-
-          <div className="demo-recommendation-list">
-            {recommendations.map(
-              (recommendation, index) => (
-                <article
-                  key={recommendation.product}
-                  className="demo-recommendation"
-                >
-                  <div className="demo-rec-number">
-                    {String(
-                      index + 1
-                    ).padStart(2, "0")}
-                  </div>
-
-                  <div className="demo-rec-content">
-                    <div className="demo-rec-top">
-                      <div>
-                        <span>
-                          {
-                            recommendation.product
-                          }
-                        </span>
-
-                        <strong>
-                          {
-                            recommendation.action
-                          }
-                        </strong>
-                      </div>
-
-                      <span
-                        className={`demo-priority ${recommendation.priority.toLowerCase()}`}
-                      >
-                        {
-                          recommendation.priority
-                        }{" "}
-                        priority
-                      </span>
-                    </div>
-
-                    <p>
-                      {recommendation.reason}
-                    </p>
-
-                    <div className="demo-rec-bottom">
-                      <span>
-                        ILLUSTRATIVE OPPORTUNITY
-                      </span>
-
-                      <strong>
-                        {money(
-                          recommendation.opportunity
-                        )}
-                      </strong>
-                    </div>
-                  </div>
-                </article>
-              )
-            )}
-          </div>
-        </section>
-
-        <section className="demo-cta">
-          <div>
-            <span>READY TO USE YOUR DATA?</span>
-
-            <h2>
-              See what Vorixo finds in your
-              inventory.
-            </h2>
-
-            <p>
-              Start your trial and replace the
-              sample workspace with your own
-              inventory.
-            </p>
-          </div>
-
-          <Link to="/#pricing">
-            Start Free Trial
-            <span>→</span>
-          </Link>
-        </section>
-      </main>
-    </div>
+        <ol className="demo-top-products">
+          {topProducts.map((item) => (
+            <li key={item.id}>
+              <Link to={`/demo/inventory?product=${item.id}`}>{item.product}</Link>
+              <span><strong>{item.unitsSold}</strong> sold</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </DemoWorkspace>
   );
 }
 

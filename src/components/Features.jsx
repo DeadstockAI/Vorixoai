@@ -35,22 +35,20 @@ function Features() {
         <div className="feature-card">
           <div className="icon">📈</div>
 
-          <h3>Demand Forecasting</h3>
+          <h3>Inventory Health</h3>
 
           <p>
-            Understand future demand and spot products
-            that may become slow-moving inventory.
+            See which products are selling, moving slowly, or tying up cash.
           </p>
         </div>
 
         <div className="feature-card">
           <div className="icon">🛒</div>
 
-          <h3>Easy Integrations</h3>
+          <h3>Import Your Inventory</h3>
 
           <p>
-            Connect the platforms your business uses,
-            with Shopify, WooCommerce, Amazon, Square, and more.
+            Upload a CSV or use a configured Shopify or standalone store connection.
           </p>
         </div>
 

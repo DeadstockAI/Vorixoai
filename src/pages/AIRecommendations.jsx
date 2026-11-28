@@ -5,16 +5,21 @@ import {
 } from "react";
 
 import { Link } from "react-router-dom";
-import { onAuthStateChanged } from "firebase/auth";
 
-import { auth } from "../firebase";
-import { getInventory } from "../services/inventory";
+import { useLiveInventory } from "../services/liveInventory";
+import { workspaceRequest } from "../services/workspace";
 
 import {
   generateRecommendations,
 } from "../services/recommendations";
 
 import AppSidebar from "../components/AppSidebar";
+import RecommendationEvidence from "../components/RecommendationEvidence";
+import { RecommendationCard, RecommendationHeading, RecommendationStatusPicker } from "../components/RecommendationWorkflow";
+import { recommendationKey } from "../data/recommendationStatus";
+import { useRecommendationQueue } from "../services/recommendationQueue";
+import WorkspaceConversation from "../components/WorkspaceConversation";
+import { ScanCounter, ScanHistory } from "../components/WorkspaceScanTools";
 
 import "./AIRecommendations.css";
 
@@ -31,55 +36,35 @@ const priorityOrder = {
   Medium: 2,
   Low: 3,
 };
+const emptyRecommendations = [];
 
 function AIRecommendations() {
-  const [inventory, setInventory] =
-    useState([]);
+  const { inventory, loading, error: inventoryError } = useLiveInventory({ refreshStore: true });
 
   const [
-    recommendations,
+    selectedRecommendations,
     setRecommendations,
-  ] = useState([]);
-
-  const [loading, setLoading] =
-    useState(true);
+  ] = useState(null);
 
   const [analyzing, setAnalyzing] =
     useState(false);
 
-  const [error, setError] =
+  const [analysisError, setError] =
     useState("");
+  const error = analysisError || inventoryError;
+  const [scanSummary, setScanSummary] = useState("");
+  const [scheduledScan, setScheduledScan] = useState(null);
+  const [scanRefresh, setScanRefresh] = useState(0);
+  const { queue, setStatus } = useRecommendationQueue(scanRefresh);
+  const recommendations = selectedRecommendations ?? queue?.recommendations ?? emptyRecommendations;
+  const currentKeys = new Set(queue?.recommendations.map(recommendationKey));
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      async (user) => {
-        if (!user) {
-          setLoading(false);
-          return;
-        }
-
-        try {
-          setLoading(true);
-          setError("");
-
-          const products =
-            await getInventory(user.uid);
-
-          setInventory(products);
-        } catch (err) {
-          console.error(err);
-
-          setError(
-            "Vorixo couldn't load your inventory."
-          );
-        } finally {
-          setLoading(false);
-        }
-      }
-    );
-
-    return unsubscribe;
+    let mounted = true;
+    workspaceRequest("business-scan", { action: "status" })
+      .then((result) => { if (mounted && result.checkedAt) setScheduledScan(result); })
+      .catch(() => {});
+    return () => { mounted = false; };
   }, []);
 
   const sortedRecommendations =
@@ -136,14 +121,17 @@ function AIRecommendations() {
     try {
       setAnalyzing(true);
       setError("");
-      setRecommendations([]);
+      setScanSummary("");
 
       const results =
         await generateRecommendations(
           inventory
         );
 
-      setRecommendations(results);
+      setRecommendations(null);
+      if (results.analyzedProducts < inventory.length) {
+        setScanSummary(`This scan reviewed ${results.analyzedProducts} of ${inventory.length} products, the maximum on your plan.`);
+      }
     } catch (err) {
       console.error(err);
 
@@ -153,6 +141,7 @@ function AIRecommendations() {
       );
     } finally {
       setAnalyzing(false);
+      setScanRefresh((current) => current + 1);
     }
   }
 
@@ -160,7 +149,7 @@ function AIRecommendations() {
     <div className="recommendations-shell">
       <AppSidebar />
 
-      <main className="recommendations-main">
+      <main className="recommendations-main" aria-busy={analyzing}>
         <header className="recommendations-header">
           <div>
             <span className="recommendations-eyebrow">
@@ -192,6 +181,24 @@ function AIRecommendations() {
             {!analyzing && <span>→</span>}
           </button>
         </header>
+
+        {scheduledScan && (
+          <button type="button" className="recommendations-analyze-button" disabled={analyzing}
+            onClick={() => {
+              setRecommendations(scheduledScan.recommendations);
+              setScanSummary(`Scheduled scan reviewed ${scheduledScan.analyzedProducts} products on ${new Date(scheduledScan.checkedAt).toLocaleString()}.`);
+            }}>
+            View latest automatic scan
+          </button>
+        )}
+
+        <ScanCounter refresh={scanRefresh} />
+        <ScanHistory refresh={scanRefresh} onOpen={(scan) => {
+          setRecommendations(scan.recommendations);
+          setScanSummary(`Viewing the saved scan from ${new Date(scan.checkedAt).toLocaleString()}.`);
+        }} />
+        <WorkspaceConversation />
+        {scanSummary && <p role="status">{scanSummary}</p>}
 
         {error && (
           <div className="recommendations-error">
@@ -418,94 +425,36 @@ function AIRecommendations() {
                 </button>
               </div>
 
-              <div className="recommendations-list">
+              <div className="recommendation-tile-grid">
                 {sortedRecommendations.map(
                   (recommendation, index) => (
-                    <article
-                      className="recommendation-card"
+                    <RecommendationCard
+                      item={recommendation}
                       key={
-                        recommendation.id ||
-                        `${recommendation.product}-${index}`
+                        `${recommendationKey(recommendation)}-${index}`
                       }
                     >
-                      <div className="recommendation-card-top">
-                        <div className="recommendation-product">
-                          <span>
-                            {String(
-                              index + 1
-                            ).padStart(2, "0")}
-                          </span>
-
-                          <div>
-                            <strong>
-                              {
-                                recommendation.product
-                              }
-                            </strong>
-
-                            <small>
-                              Inventory opportunity
-                            </small>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`recommendation-priority ${String(
-                            recommendation.priority ||
-                              "Medium"
-                          ).toLowerCase()}`}
-                        >
-                          {recommendation.priority ||
-                            "Medium"}{" "}
-                          priority
-                        </span>
-                      </div>
-
-                      <div className="recommendation-details">
-                        <div>
-                          <span>
-                            RECOMMENDED ACTION
-                          </span>
-
-                          <strong>
-                            {
-                              recommendation.action
-                            }
-                          </strong>
-                        </div>
-
-                        <div>
-                          <span>
-                            EST. RECOVERY
-                          </span>
-
-                          <strong className="recommendation-money">
-                            {formatMoney(
-                              recommendation.estimatedRecovery
-                            )}
-                          </strong>
-                        </div>
-
-                        <div>
-                          <span>CONFIDENCE</span>
-
-                          <strong>
-                            {recommendation.confidence ||
-                              "Medium"}
-                          </strong>
-                        </div>
-                      </div>
-
-                      <div className="recommendation-reason">
-                        <span>
-                          WHY VORIXO RECOMMENDS THIS
-                        </span>
-
-                        <p>
-                          {recommendation.reason}
-                        </p>
-                      </div>
-                    </article>
+                      <RecommendationHeading item={recommendation} />
+                      <p className="recommendation-tile-reason">{recommendation.reason}</p>
+                      <dl className="recommendation-tile-metrics">
+                        <div><dt>Estimated recovery</dt><dd>{formatMoney(recommendation.estimatedRecovery)}</dd></div>
+                        <div><dt>Confidence</dt><dd>{recommendation.confidence || "Medium"}</dd></div>
+                      </dl>
+                      <RecommendationEvidence evidence={recommendation.evidence} />
+                      <footer className="recommendation-tile-footer">
+                        <details className="recommendation-instructions">
+                          <summary>How to do it</summary>
+                          {recommendation.steps?.length ? (
+                            <ol>{recommendation.steps.map((step, stepIndex) => <li key={stepIndex}>{step}</li>)}</ol>
+                          ) : (
+                            <p>Run a new analysis to generate steps for this recommendation.</p>
+                          )}
+                        </details>
+                        {currentKeys.has(recommendationKey(recommendation)) && (
+                          <RecommendationStatusPicker item={recommendation} status={queue.statuses[recommendationKey(recommendation)]} onStatus={setStatus} />
+                        )}
+                      </footer>
+                    </RecommendationCard>
                   )
                 )}
               </div>

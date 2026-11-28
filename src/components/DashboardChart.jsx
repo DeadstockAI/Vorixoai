@@ -8,7 +8,7 @@ import {
   Tooltip,
 } from "recharts";
 
-import { useInventory } from "../data/InventoryContext";
+import { useInventory } from "../data/InventoryState";
 
 function DashboardChart() {
   const { analysis } = useInventory();
@@ -54,7 +54,7 @@ function DashboardChart() {
 
             <Bar
               dataKey="value"
-              fill="#7c3aed"
+              fill="var(--vorixo-purple)"
               radius={[8, 8, 0, 0]}
             />
           </BarChart>

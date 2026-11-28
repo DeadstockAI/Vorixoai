@@ -1,0 +1,56 @@
+.plan-strip { position: relative; margin-bottom: 20px; color: var(--vorixo-purple-ink); }
+.plan-strip-row, .plan-strip-review {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--vorixo-purple-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.plan-strip .plan-strip-row {
+  gap: 8px;
+  padding: 5px;
+  border-color: var(--vorixo-purple-sidebar-outline);
+  background: var(--vorixo-purple-surface);
+  border-radius: 999px;
+}
+
+.plan-strip-current {
+  min-width: 140px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--vorixo-purple-tint);
+}
+.plan-strip-current span, .plan-strip-upgrades button span { display: block; font-size: 11px; color: #625b74; }
+.plan-strip-current strong { display: block; margin-top: 2px; font-size: 21px; line-height: 1.1; letter-spacing: -0.025em; }
+
+.plan-strip-upgrades, .plan-strip-review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-strip button {
+  padding: 8px 12px;
+  border: 1px solid var(--vorixo-purple-sidebar-outline);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--vorixo-purple-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.plan-strip button:hover, .plan-strip button[aria-expanded="true"] { background: var(--vorixo-purple-tint); }
+.plan-strip-upgrades button { position: relative; padding: 6px 28px 6px 12px; border-radius: 999px; }
+.plan-strip-upgrades button strong { font-size: 13px; }
+.plan-strip-upgrades button .plan-strip-arrow { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--vorixo-purple); font-size: 14px; }
+.plan-strip button:focus-visible { outline: 2px solid var(--vorixo-purple); outline-offset: 2px; }
+.plan-strip-review { margin-top: 8px; border-color: var(--vorixo-purple-sidebar-outline); background: var(--vorixo-purple-surface); }
+.plan-strip-review[hidden] { display: none; }
+.plan-strip-review h2 { font-size: 16px; }
+.plan-strip-review p { margin-top: 4px; font-size: 13px; }
+.plan-strip-status:empty { display: none; }
+.plan-strip-status { margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 480px) {
+  .plan-strip .plan-strip-row { border-radius: 24px; }
+}

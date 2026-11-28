@@ -6,6 +6,8 @@ import {
   updateProfile,
   setPersistence,
   browserLocalPersistence,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
 } from "firebase/auth";
 
 import { doc, setDoc } from "firebase/firestore";
@@ -81,4 +83,11 @@ export async function logoutUser() {
 
 export async function resetPassword(email) {
   await sendPasswordResetEmail(auth, email);
+}
+
+export async function confirmCurrentPassword(password) {
+  const user = auth.currentUser;
+  if (!user?.email) throw new Error("Sign in again to continue.");
+  await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+  await user.getIdToken(true);
 }

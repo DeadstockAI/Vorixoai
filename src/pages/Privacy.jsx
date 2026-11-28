@@ -69,6 +69,7 @@ function Privacy() {
               processed by an AI service provider in order to generate the
               requested analysis or recommendation.
             </p>
+            <p>When you opt in to store benchmarking, Vorixo uses your store’s overall sell-through rate to calculate group averages. Your individual product records and store name are not shown to peer stores.</p>
           </section>
 
           <section>
@@ -104,6 +105,7 @@ function Privacy() {
               If you have questions about privacy at Vorixo, use our contact
               page.
             </p>
+            <p>Signed-in workspace owners can revoke store connections and submit a data deletion request from workspace settings.</p>
 
             <Link to="/contact" className="legal-link">
               Contact Vorixo →

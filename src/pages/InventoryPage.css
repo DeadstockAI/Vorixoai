@@ -33,7 +33,7 @@
 }
 
 .inventory-eyebrow {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -46,7 +46,7 @@
   min-height: 44px;
   padding: 0 19px;
   border-radius: 9px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: white;
   text-decoration: none;
   font-size: 13px;
@@ -56,7 +56,7 @@
 }
 
 .inventory-upload-button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
   transform: translateY(-1px);
 }
 
@@ -125,8 +125,8 @@
 
 .inventory-search input:focus,
 .inventory-filter select:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  border-color: var(--vorixo-purple-light);
+  box-shadow: 0 0 0 3px rgb(from var(--vorixo-purple) r g b / 0.1);
 }
 
 .inventory-filter {
@@ -167,7 +167,7 @@
 }
 
 .inventory-table tbody tr:hover {
-  background: #fcfbff;
+  background: var(--vorixo-purple-surface);
 }
 
 .inventory-product-name {

@@ -1,0 +1,5 @@
+.recommendation-evidence { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--vorixo-purple-surface); color: var(--vorixo-purple-ink); font-size: 13px; }
+.recommendation-evidence dl { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 0; }
+.recommendation-evidence dt, .recommendation-evidence small { color: #625b74; }
+.recommendation-evidence dd { margin: 2px 0 0; font-weight: 700; }
+.recommendation-evidence small { display: block; margin-top: 5px; }

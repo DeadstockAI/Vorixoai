@@ -1,0 +1,12 @@
+.connect-store-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-bottom: 14px; }
+.connect-store .inventory-panel h2 { font-size: 19px; color: var(--vorixo-purple-ink); }
+.connect-store .inventory-panel p { margin: 8px 0 12px; color: #625b74; line-height: 1.5; }
+.connect-store-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.connect-store-actions button { border: 0; font-family: inherit; cursor: pointer; }
+.connect-store-actions button:disabled { opacity: 0.6; cursor: default; }
+.connect-store-key { display: grid; gap: 8px; margin: 14px 0; color: var(--vorixo-purple-ink); }
+.connect-store-key input { width: 100%; padding: 8px; border: 1px solid var(--vorixo-purple-border); border-radius: 8px; font: inherit; }
+.connect-store details { margin-top: 12px; }
+.connect-store summary { cursor: pointer; color: var(--vorixo-purple-hover); font-weight: 650; }
+.connect-store pre { overflow: auto; padding: 12px; border-radius: 8px; background: var(--vorixo-purple-surface); }
+.connect-store code { overflow-wrap: anywhere; }

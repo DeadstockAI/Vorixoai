@@ -1,15 +1,13 @@
 import {
-  useEffect,
   useMemo,
   useState,
 } from "react";
 
-import { Link } from "react-router-dom";
-import { onAuthStateChanged } from "firebase/auth";
+import { Link, useSearchParams } from "react-router-dom";
 
-import { auth } from "../firebase";
-import { getInventory } from "../services/inventory";
+import { useLiveInventory } from "../services/liveInventory";
 import AppSidebar from "../components/AppSidebar";
+import { ProductCatalog, ProductDetails } from "../components/ProductCatalog";
 
 import "./InventoryPage.css";
 
@@ -22,42 +20,11 @@ function formatMoney(value) {
 }
 
 function InventoryPage() {
-  const [inventory, setInventory] = useState([]);
+  const [params, setParams] = useSearchParams();
+  const { inventory, loading, error, syncMessage } = useLiveInventory({ refreshStore: true });
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      async (user) => {
-        if (!user) {
-          setLoading(false);
-          return;
-        }
-
-        try {
-          setLoading(true);
-          setError("");
-
-          const products = await getInventory(user.uid);
-
-          setInventory(products);
-        } catch (err) {
-          console.error(err);
-
-          setError(
-            "Vorixo couldn't load your inventory."
-          );
-        } finally {
-          setLoading(false);
-        }
-      }
-    );
-
-    return unsubscribe;
-  }, []);
+  const requestedStatus = params.get("status");
+  const statusFilter = ["Needs attention", "Healthy", "Slow Moving", "At Risk"].includes(requestedStatus) ? requestedStatus : "All";
 
   const filteredInventory = useMemo(() => {
     const searchValue = search
@@ -75,7 +42,8 @@ function InventoryPage() {
 
       const matchesStatus =
         statusFilter === "All" ||
-        product.status === statusFilter;
+        product.status === statusFilter ||
+        (statusFilter === "Needs attention" && ["Slow Moving", "At Risk"].includes(product.status));
 
       return matchesSearch && matchesStatus;
     });
@@ -112,6 +80,15 @@ function InventoryPage() {
     };
   }, [inventory]);
 
+  const selected = inventory.find((product) => product.id === params.get("product"));
+
+  function productLink(id) {
+    const next = new URLSearchParams(params);
+    if (id) next.set("product", id);
+    else next.delete("product");
+    return { search: next.toString() };
+  }
+
   return (
     <div className="inventory-shell">
       <AppSidebar />
@@ -131,14 +108,11 @@ function InventoryPage() {
             </p>
           </div>
 
-          <Link
-            to="/upload"
-            className="inventory-upload-button"
-          >
-            Upload inventory
-            <span>→</span>
+          <Link to="/upload" className="inventory-upload-button">
+            Upload inventory <span>→</span>
           </Link>
         </header>
+        {syncMessage && <p role="status">{syncMessage}</p>}
 
         <section className="inventory-stats">
           <article>
@@ -190,6 +164,8 @@ function InventoryPage() {
           </article>
         </section>
 
+        {!loading && !error && selected && <ProductDetails product={selected} closeTo={productLink()} />}
+
         <section className="inventory-panel">
           <div className="inventory-panel-heading">
             <div>
@@ -229,7 +205,12 @@ function InventoryPage() {
                 id="status-filter"
                 value={statusFilter}
                 onChange={(event) =>
-                  setStatusFilter(event.target.value)
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    if (event.target.value === "All") next.delete("status");
+                    else next.set("status", event.target.value);
+                    return next;
+                  })
                 }
               >
                 <option value="All">
@@ -239,6 +220,8 @@ function InventoryPage() {
                 <option value="Healthy">
                   Healthy
                 </option>
+
+                <option value="Needs attention">Needs attention</option>
 
                 <option value="Slow Moving">
                   Slow Moving
@@ -287,80 +270,7 @@ function InventoryPage() {
             </div>
           ) : (
             <>
-              <div className="inventory-table-wrap">
-                <table className="inventory-table">
-                  <thead>
-                    <tr>
-                      <th>PRODUCT</th>
-                      <th>QUANTITY</th>
-                      <th>COST</th>
-                      <th>PRICE</th>
-                      <th>UNITS SOLD</th>
-                      <th>STOCK COST</th>
-                      <th>STATUS</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {filteredInventory.map(
-                      (product) => (
-                        <tr key={product.id}>
-                          <td>
-                            <div className="inventory-product-cell">
-                              <span className="inventory-product-mark">
-                                {String(
-                                  product.product || "P"
-                                )
-                                  .charAt(0)
-                                  .toUpperCase()}
-                              </span>
-
-                              <strong>
-                                {product.product}
-                              </strong>
-                            </div>
-                          </td>
-
-                          <td>{product.quantity}</td>
-
-                          <td>
-                            {formatMoney(product.cost)}
-                          </td>
-
-                          <td>
-                            {formatMoney(product.price)}
-                          </td>
-
-                          <td>{product.unitsSold}</td>
-
-                          <td>
-                            {formatMoney(
-                              Number(
-                                product.quantity || 0
-                              ) *
-                                Number(
-                                  product.cost || 0
-                                )
-                            )}
-                          </td>
-
-                          <td>
-                            <span
-                              className={`inventory-status ${String(
-                                product.status || ""
-                              )
-                                .toLowerCase()
-                                .replace(/\s+/g, "-")}`}
-                            >
-                              {product.status}
-                            </span>
-                          </td>
-                        </tr>
-                      )
-                    )}
-                  </tbody>
-                </table>
-              </div>
+              <ProductCatalog products={filteredInventory} selectedId={selected?.id} productLink={productLink} />
 
               {filteredInventory.length === 0 && (
                 <div className="inventory-no-results">

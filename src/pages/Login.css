@@ -33,7 +33,7 @@
 }
 
 .login-logo strong {
-  color: #6d28d9;
+  color: var(--vorixo-purple);
 }
 
 .login-nav-right {
@@ -89,7 +89,7 @@
 
   margin-bottom: 16px;
 
-  color: #6d28d9;
+  color: var(--vorixo-purple);
 
   font-size: 10px;
   font-weight: 800;
@@ -176,11 +176,11 @@
 }
 
 .login-field input:focus {
-  border-color: #6d28d9;
+  border-color: var(--vorixo-purple);
 
   box-shadow:
     0 0 0 3px
-    rgba(109, 40, 217, 0.09);
+    rgb(from var(--vorixo-purple) r g b / 0.09);
 }
 
 .login-field input::placeholder {
@@ -215,7 +215,7 @@
 }
 
 .login-submit:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 .login-submit:disabled {
@@ -239,7 +239,7 @@
 }
 
 .login-bottom a {
-  color: #6d28d9;
+  color: var(--vorixo-purple);
 
   text-decoration: none;
 

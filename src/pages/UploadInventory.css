@@ -17,7 +17,7 @@
 }
 
 .upload-page-header span {
-  color: #7c3aed;
+  color: var(--vorixo-purple);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -49,9 +49,9 @@
 
 .upload-dropzone {
   min-height: 300px;
-  border: 1.5px dashed #cfc8e8;
+  border: 1.5px dashed var(--vorixo-purple-border);
   border-radius: 12px;
-  background: #fcfbff;
+  background: var(--vorixo-purple-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,8 +62,8 @@
 
 .upload-dropzone:hover,
 .upload-dropzone.dragging {
-  border-color: #7c3aed;
-  background: #faf7ff;
+  border-color: var(--vorixo-purple);
+  background: var(--vorixo-purple-surface);
 }
 
 .upload-dropzone-inner {
@@ -75,8 +75,8 @@
   height: 52px;
   margin: 0 auto 18px;
   border-radius: 12px;
-  background: #f1ebff;
-  color: #7c3aed;
+  background: var(--vorixo-purple-tint);
+  color: var(--vorixo-purple);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,7 +103,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 8px;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
@@ -112,7 +112,7 @@
 }
 
 .upload-file-button:hover {
-  background: #6d28d9;
+  background: var(--vorixo-purple);
 }
 
 .upload-requirements {
@@ -227,7 +227,7 @@
 
 .upload-save-button {
   border: 0;
-  background: #7c3aed;
+  background: var(--vorixo-purple);
   color: white;
 }
 

@@ -53,11 +53,11 @@
 .chart-placeholder {
   height: 220px;
   border-radius: 12px;
-  background: linear-gradient(135deg,#eef2ff,#dbeafe);
+  background: linear-gradient(135deg,var(--vorixo-purple-tint),#dbeafe);
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #4f46e5;
+  color: var(--vorixo-purple);
   font-size: 22px;
   font-weight: bold;
 }
