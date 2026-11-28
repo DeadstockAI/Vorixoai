@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsWorkspace(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function verifiedOwner(uid) {
+      return ownsWorkspace(uid) && request.auth.token.email_verified == true;
+    }
+
+    function isManualProduct(productId) {
+      return !productId.matches('^(shopify|standalone)-.*');
+    }
+
+    function isManualInput() {
+      return !('source' in request.resource.data) || request.resource.data.source == 'csv';
+    }
+
+    match /users/{uid} {
+      allow get, update: if verifiedOwner(uid);
+      allow create: if ownsWorkspace(uid);
+
+      match /salesHistory/{source} {
+        allow get: if verifiedOwner(uid);
+      }
+
+      match /inventory/{productId} {
+        allow read: if verifiedOwner(uid);
+        allow create, update: if verifiedOwner(uid) && isManualProduct(productId) && isManualInput();
+        allow delete: if verifiedOwner(uid) && isManualProduct(productId);
+      }
+    }
+  }
+}
